@@ -8,6 +8,7 @@ import Products from "../pages/Products.jsx";
 import About from "../pages/About.jsx";
 import Contact from "../pages/Contact.jsx";
 import Marketplaces from "../pages/Marketplaces.jsx";
+import Footer from "../components/layout/Footer.jsx";
 function App() {
   return (
     <>
@@ -20,6 +21,8 @@ function App() {
         <Route path="/about" element={<About />} />
         <Route path="/contact" element={<Contact />} />
       </Routes>
+
+      <Footer />
     </>
   );
 }

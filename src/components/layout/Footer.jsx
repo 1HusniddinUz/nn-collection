@@ -1,11 +1,11 @@
-import React from 'react'
+import Copyright from "../ui/Copyright";
 
 const Footer = () => {
   return (
     <footer>
-      <p>&copy; 2024 My Website. All rights reserved.</p>
+      <Copyright />
     </footer>
-  )
-}
+  );
+};
 
-export default Footer
+export default Footer;

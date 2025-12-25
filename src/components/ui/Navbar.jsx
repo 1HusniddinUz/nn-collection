@@ -1,58 +1,182 @@
-import { NavLink } from "react-router-dom";
+import { useEffect, useMemo, useState } from "react";
+import { NavLink, useLocation } from "react-router-dom";
+import { FiMenu, FiX, FiPlus, FiMinus } from "react-icons/fi";
+import { FaInstagram, FaFacebookF, FaTelegramPlane } from "react-icons/fa";
+import "../../assets/styles/Navbar.css";
 
-const Navbar = () => {
-  const navClass = ({ isActive }) => (isActive ? "navLink active" : "navLink");
+export default function Navbar() {
+  const [open, setOpen] = useState(false);
+  const [workOpen, setWorkOpen] = useState(false);
+  const location = useLocation();
+
+  const navClass = ({ isActive }) => (isActive ? "sofNav__link is-active" : "sofNav__link");
+
+  const leftOverlayItems = useMemo(
+    () => ["Shubalar", "Nimchalar", "Bosh kiyimlar"],
+    []
+  );
+
+  // Menu ochilganda scroll lock + route o‘zgarsa yopish
+  useEffect(() => {
+    if (open) document.body.style.overflow = "hidden";
+    else document.body.style.overflow = "";
+    return () => (document.body.style.overflow = "");
+  }, [open]);
+
+  useEffect(() => {
+    setOpen(false);
+    setWorkOpen(false);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [location.pathname]);
+
+  // Esc bosilsa yopish
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
+  // Left panel uchun placeholder bg (keyin o‘zingiz almashtirasiz)
+  const drawerBg =
+    "https://images.unsplash.com/photo-1520975682031-a16bf99c3b6e?auto=format&fit=crop&w=2200&q=80";
 
   return (
-    <nav>
-      <div className="container">
-        <div className="logo_box">
-          <h1>SOF KARAKUL</h1>
-        </div>
+    <>
+      <header className="sofNav" role="banner">
+        <div className="sofNav__container">
+          <NavLink to="/" className="sofNav__brand" aria-label="SOF KARAKUL home">
+            SOF KARAKUL
+          </NavLink>
 
-        <div className="nav_links">
-          <ul>
-            <li>
-              <NavLink to="/" end className={navClass}>
-                Home
+          <div className="sofNav__right">
+            {/* xohlasangiz select qoladi (minimal) */}
+            <select className="sofNav__lang" defaultValue="uz" aria-label="Language">
+              <option value="uz">UZ</option>
+              <option value="en">EN</option>
+              <option value="ru">RU</option>
+              <option value="tr">TR</option>
+              <option value="fr">FR</option>
+            </select>
+
+            {/* Cart yo‘q. Faqat menu */}
+            <button
+              className="sofNav__iconBtn"
+              onClick={() => setOpen(true)}
+              aria-label="Open menu"
+            >
+              <FiMenu />
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {/* DRAWER */}
+      <div className={`sofDrawer ${open ? "is-open" : ""}`} aria-hidden={!open}>
+        <div className="sofDrawer__backdrop" onClick={() => setOpen(false)} />
+
+        <div className="sofDrawer__panel" role="dialog" aria-modal="true">
+          {/* LEFT VISUAL */}
+          <div
+            className="sofDrawer__left"
+            style={{ backgroundImage: `url(${drawerBg})` }}
+            aria-hidden="true"
+          >
+            <div className="sofDrawer__leftVeil" />
+            <div className="sofDrawer__leftText">
+              {leftOverlayItems.map((t) => (
+                <div key={t} className="sofDrawer__leftLine">
+                  {t}
+                </div>
+              ))}
+            </div>
+            <div className="sofDrawer__handle">@SOF KARAKUL</div>
+          </div>
+
+          {/* RIGHT MENU */}
+          <div className="sofDrawer__right">
+            <button
+              className="sofDrawer__close"
+              onClick={() => setOpen(false)}
+              aria-label="Close menu"
+            >
+              <FiX />
+            </button>
+
+            <nav className="sofDrawer__nav" aria-label="Main menu">
+              <NavLink to="/" className={navClass}>
+                HOME
               </NavLink>
-            </li>
-            <li>
-              <NavLink to="/products" className={navClass}>
-                Products
-              </NavLink>
-              <li>
-                <NavLink to="/marketplaces" className={navClass}>
+
+              {/* WORK +  (Products + Marketplaces) */}
+              <button
+                type="button"
+                className={`sofNav__link sofNav__linkBtn ${workOpen ? "is-active" : ""}`}
+                onClick={() => setWorkOpen((p) => !p)}
+                aria-expanded={workOpen}
+              >
+                WORK <span className="sofNav__plus">{workOpen ? <FiMinus /> : <FiPlus />}</span>
+              </button>
+
+              <div className={`sofDrawer__sub ${workOpen ? "is-open" : ""}`}>
+                <NavLink to="/products" className="sofDrawer__subLink">
+                  Products
+                </NavLink>
+                <NavLink to="/marketplaces" className="sofDrawer__subLink">
                   Marketplaces
                 </NavLink>
-              </li>
-            </li>
-            <li>
+              </div>
+
               <NavLink to="/about" className={navClass}>
-                About
+                ABOUT
               </NavLink>
-            </li>
 
-            <li>
               <NavLink to="/contact" className={navClass}>
-                Contact
+                CONTACT
               </NavLink>
-            </li>
-          </ul>
-        </div>
+            </nav>
 
-        <div className="lang_provider">
-          <select>
-            <option value="uz">UZ</option>
-            <option value="en">EN</option>
-            <option value="ru">RU</option>
-            <option value="tr">TR</option>
-            <option value="fr">FR</option>
-          </select>
+            <div className="sofDrawer__footer">
+              <div className="sofDrawer__social">
+                <a
+                  className="sofDrawer__socBtn"
+                  href="https://www.facebook.com/share/1FMfEndrBk/"
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="Facebook"
+                >
+                  <FaFacebookF />
+                </a>
+
+                <a
+                  className="sofDrawer__socBtn"
+                  href="https://www.instagram.com/nigorayadgarova99"
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="Instagram"
+                >
+                  <FaInstagram />
+                </a>
+
+                <a
+                  className="sofDrawer__socBtn"
+                  href="https://t.me/nigora_1829"
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="Telegram"
+                >
+                  <FaTelegramPlane />
+                </a>
+              </div>
+
+              <div className="sofDrawer__mini">
+                Minimal. Premium. No noise.
+              </div>
+            </div>
+          </div>
         </div>
       </div>
-    </nav>
+    </>
   );
-};
-
-export default Navbar;
+}

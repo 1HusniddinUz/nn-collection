@@ -1,0 +1,188 @@
+:root {
+  --sof-ink: #2f2b27;
+  --sof-muted: white;
+  --sof-white: #ffffff;
+
+  --sof-btn: #a77a5c;
+  --sof-btn-hover: #8f664d;
+
+  --sof-container: 1440px;
+}
+
+.sofHome {
+  background: var(--sof-white);
+}
+
+/* ===== Parallax sections ===== */
+.sofParallax {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  overflow: hidden;
+
+  /* background */
+  background-image: var(--bg);
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center calc(50% + var(--parallax, 0px));
+}
+
+/* Dark premium veil (glass-ish) */
+.sofParallax__veil {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(15, 14, 13, 0.72) 0%, rgba(15, 14, 13, 0.32) 55%, rgba(15, 14, 13, 0.10) 100%),
+    linear-gradient(180deg, rgba(15, 14, 13, 0.35) 0%, rgba(15, 14, 13, 0.20) 45%, rgba(15, 14, 13, 0.45) 100%);
+}
+
+/* Container */
+.sofParallax__container {
+  position: relative;
+  z-index: 2;
+  max-width: var(--sof-container);
+  margin: 0 auto;
+  padding: 0 clamp(16px, 4vw, 28px);
+  min-height: 100vh;
+
+  display: grid;
+  align-items: center;
+}
+
+/* Content left */
+.sofParallax__content {
+  max-width: 720px;
+  padding: clamp(24px, 5vw, 56px) 0;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.sofParallax__tag {
+  margin: 0 0 12px;
+  font-size: 13px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.sofParallax__big {
+  margin: 0 0 16px;
+  font-size: clamp(40px, 5.6vw, 76px);
+  line-height: 1.05;
+  font-weight: 500;
+  letter-spacing: 0.2px;
+  color: white;
+
+  /* subtle glass feel */
+  text-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+}
+
+.sofParallax__big--thin {
+  font-weight: 400;
+}
+
+.sofParallax__amp {
+  opacity: 0.55;
+  font-weight: 300;
+}
+
+.sofParallax__text {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.9;
+  color: #eee;
+  max-width: 640px;
+}
+
+.sofParallax__actions {
+  margin-top: 22px;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* Buttons */
+.sofBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 18px;
+  border-radius: 12px;
+  text-decoration: none;
+  font-size: 13px;
+  letter-spacing: 0.2px;
+  transition: transform 160ms ease, background 160ms ease, border-color 160ms ease;
+}
+
+.sofBtn--primary {
+  background: var(--sof-btn);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.sofBtn--primary:hover {
+  background: var(--sof-btn-hover);
+  transform: translateY(-1px);
+}
+
+.sofBtn--ghost {
+  background: rgba(255, 255, 255, 0.10);
+  color: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.sofBtn--ghost:hover {
+  transform: translateY(-1px);
+  border-color: rgba(255, 255, 255, 0.30);
+}
+
+/* Scroll hint */
+.sofParallax__scrollHint {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  z-index: 2;
+  width: 28px;
+  height: 44px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.30);
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: grid;
+  place-items: center;
+}
+
+.sofParallax__scrollHint span {
+  width: 4px;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.75);
+  animation: sofScroll 1.2s ease-in-out infinite;
+}
+
+@keyframes sofScroll {
+  0%   { transform: translateY(-6px); opacity: 0.4; }
+  50%  { transform: translateY(6px);  opacity: 1; }
+  100% { transform: translateY(-6px); opacity: 0.4; }
+}
+
+/* Mobile: parallax o'rniga normal bg (fixed issue) */
+@media (max-width: 820px) {
+  .sofParallax {
+    background-position: center;
+  }
+  .sofParallax__veil {
+    background:
+      linear-gradient(90deg, rgba(15, 14, 13, 0.78) 0%, rgba(15, 14, 13, 0.50) 60%, rgba(15, 14, 13, 0.18) 100%);
+  }
+}
+
+/* Extra small */
+@media (max-width: 460px) {
+  .sofParallax__big {
+    font-size: 38px;
+  }
+}

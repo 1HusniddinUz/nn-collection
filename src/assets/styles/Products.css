@@ -2,7 +2,7 @@
   --sof-ink: #2f2b27;
   --sof-muted: #6f6a64;
   --sof-bg: #ffffff;
-  --sof-container: 1440px;
+  --sof-containerrr: 1440px;
 
   --gap: clamp(12px, 2vw, 18px);
   --radius: 8px;
@@ -18,7 +18,7 @@
 }
 
 .sofProducts__container {
-  max-width: var(--sof-container);
+  max-width: var(--sof-containerrr);
   margin: 0 auto;
   padding: 0 clamp(16px, 4vw, 28px);
 }
