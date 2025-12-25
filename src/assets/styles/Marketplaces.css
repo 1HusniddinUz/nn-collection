@@ -1,0 +1,217 @@
+:root {
+  --sof-ink: #2f2b27;
+  --sof-muted: #6f6a64;
+  --sof-line: #d7c7b6;
+  --sof-white: #ffffff;
+  --sof-sand: #f6e6d4;
+
+  --sof-btn: #a77a5c;
+  --sof-btn-hover: #8f664d;
+
+  --sof-radius: 14px;
+  --sof-container: 1120px;
+}
+
+.sofMp {
+  background: var(--sof-white);
+  color: var(--sof-ink);
+}
+
+.sofMp__container {
+  max-width: var(--sof-container);
+  margin: 0 auto;
+  padding: 0 clamp(16px, 4vw, 28px);
+}
+
+.sofMp__hero {
+  padding: clamp(44px, 6vw, 90px) 0;
+  background: var(--sof-white);
+}
+
+.sofMp__heroGrid {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: clamp(18px, 4vw, 52px);
+  align-items: center;
+}
+
+.sofMp__title {
+  margin: 0;
+  font-size: clamp(30px, 4.2vw, 52px);
+  line-height: 1.08;
+  font-weight: 500;
+  color: #5a554f;
+}
+
+.sofMp__text {
+  margin: 0;
+  max-width: 620px;
+  font-size: 14px;
+  line-height: 1.9;
+  color: var(--sof-muted);
+}
+
+.sofMp__body {
+  background: var(--sof-sand);
+  padding: clamp(44px, 6vw, 90px) 0;
+}
+
+.sofMp__grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(12px, 2vw, 18px);
+}
+
+/* 4 cards: 2x2 on desktop */
+.sofMpCard {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--sof-radius);
+  border: 1px solid rgba(215, 199, 182, 0.8);
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  padding: 18px;
+  min-height: 180px;
+}
+
+.sofMpCard__overlay {
+  position: absolute;
+  inset: 0;
+  background: var(--mp-soft);
+  opacity: 0;
+  transition: opacity 220ms ease, background 220ms ease;
+}
+
+.sofMpCard__top,
+.sofMpCard__bottom {
+  position: relative;
+  z-index: 1;
+}
+
+.sofMpCard__top {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.sofMpCard__logo {
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 1px solid rgba(215, 199, 182, 0.9);
+  background: rgba(255, 255, 255, 0.22);
+  display: grid;
+  place-items: center;
+}
+
+.sofMpCard__logo span {
+  font-size: 13px;
+  letter-spacing: 1px;
+  color: rgba(47, 43, 39, 0.9);
+}
+
+.sofMpCard__name {
+  font-size: 14px;
+  letter-spacing: 0.6px;
+  font-weight: 600;
+  color: rgba(47, 43, 39, 0.92);
+}
+
+.sofMpCard__note {
+  margin-top: 8px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: rgba(111, 106, 100, 0.95);
+  max-width: 520px;
+}
+
+.sofMpCard__bottom {
+  margin-top: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.sofMpCard__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 14px;
+  border-radius: 10px;
+  text-decoration: none;
+  color: #fff;
+  background: var(--sof-btn);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  transition: transform 160ms ease, background 160ms ease;
+  font-size: 13px;
+}
+
+.sofMpCard__btn:hover {
+  background: var(--sof-btn-hover);
+  transform: translateY(-1px);
+}
+
+.sofMpCard__meta {
+  font-size: 12px;
+  color: rgba(111, 106, 100, 0.95);
+}
+
+/* Hover: overlay brand tint + subtle text polish */
+.sofMpCard:hover .sofMpCard__overlay {
+  opacity: 1;
+  background: var(--mp-strong);
+}
+
+.sofMpCard:hover .sofMpCard__name,
+.sofMpCard:hover .sofMpCard__note,
+.sofMpCard:hover .sofMpCard__meta {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.sofMpCard:hover .sofMpCard__logo {
+  border-color: rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.14);
+}
+.sofMpCard:hover .sofMpCard__logo span {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* Layout columns */
+.sofMpCard:nth-child(1) { grid-column: 1 / span 6; }
+.sofMpCard:nth-child(2) { grid-column: 7 / span 6; }
+.sofMpCard:nth-child(3) { grid-column: 1 / span 6; }
+.sofMpCard:nth-child(4) { grid-column: 7 / span 6; }
+
+.sofMp__foot {
+  margin-top: 26px;
+}
+
+.sofMp__footLine {
+  height: 1px;
+  background: rgba(215, 199, 182, 0.9);
+  margin-bottom: 14px;
+}
+
+.sofMp__footText {
+  margin: 0;
+  color: rgba(111, 106, 100, 0.95);
+  font-size: 13px;
+  line-height: 1.8;
+  max-width: 760px;
+}
+
+/* Responsive */
+@media (max-width: 920px) {
+  .sofMp__heroGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .sofMpCard:nth-child(1),
+  .sofMpCard:nth-child(2),
+  .sofMpCard:nth-child(3),
+  .sofMpCard:nth-child(4) {
+    grid-column: 1 / span 12;
+  }
+}

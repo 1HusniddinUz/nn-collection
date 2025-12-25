@@ -1,0 +1,239 @@
+/* SOF KARAKUL — Contact page (minimal + premium) */
+
+:root {
+  --sof-ink: #2f2b27;
+  --sof-muted: #6f6a64;
+  --sof-line: #d7c7b6;
+  --sof-sand: #f6e6d4; /* beige area */
+  --sof-white: #ffffff; /* hero */
+  --sof-btn: #a77a5c;
+  --sof-btn-hover: #8f664d;
+  --sof-focus: rgba(167, 122, 92, 0.35);
+  --sof-radius: 8px;
+  --sof-container: 1120px;
+}
+
+.sofContact {
+  width: 100%;
+  color: var(--sof-ink);
+  background: var(--sof-white);
+}
+
+.sofContact__container {
+  max-width: var(--sof-container);
+  margin: 0 auto;
+  padding: 0 clamp(16px, 4vw, 28px);
+}
+
+.sofContact__hero {
+  background: var(--sof-white);
+  padding: clamp(56px, 8vw, 110px) 0;
+}
+
+.sofContact__heroGrid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: clamp(18px, 4vw, 44px);
+  align-items: center;
+}
+
+.sofContact__heroTitle {
+  font-size: clamp(32px, 4.2vw, 56px);
+  line-height: 1.08;
+  font-weight: 300;
+  letter-spacing: 0.2px;
+  color: #5a554f;
+}
+
+.sofContact__heroText {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--sof-muted);
+  max-width: 520px;
+}
+
+.sofContact__body {
+  background: var(--sof-sand);
+  padding: clamp(56px, 8vw, 110px) 0;
+}
+
+.sofContact__bodyGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(20px, 4vw, 60px);
+  align-items: start;
+}
+
+.sofContact__left {
+  padding-top: clamp(0px, 1vw, 10px);
+}
+
+.sofContact__title {
+  font-size: clamp(30px, 4vw, 58px);
+  line-height: 1.08;
+  font-weight: 300;
+  color: #5a554f;
+  margin: 0 0 14px;
+}
+
+.sofContact__subtitle {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--sof-muted);
+  max-width: 520px;
+}
+
+.sofContact__form {
+  width: min(520px, 100%);
+}
+
+.sofContact__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.sofContact__field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.sofContact__label {
+  font-size: 13px;
+  color: var(--sof-ink);
+}
+
+.sofContact__input,
+.sofContact__textarea {
+  width: 100%;
+  border: 1px solid var(--sof-line);
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.12);
+  padding: 11px 12px;
+  font-size: 14px;
+  outline: none;
+  color: var(--sof-ink);
+}
+
+.sofContact__textarea {
+  resize: vertical;
+  min-height: 180px;
+}
+
+.sofContact__input::placeholder,
+.sofContact__textarea::placeholder {
+  color: rgba(111, 106, 100, 0.75);
+}
+
+.sofContact__input:focus,
+.sofContact__textarea:focus {
+  border-color: var(--sof-btn);
+  box-shadow: 0 0 0 4px var(--sof-focus);
+}
+
+.sofContact__btn {
+  margin-top: 6px;
+  padding: 12px 26px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--sof-btn);
+  color: #fff;
+  font-size: 14px;
+  cursor: pointer;
+  transition: transform 140ms ease, background 140ms ease;
+}
+
+.sofContact__btn:hover {
+  background: var(--sof-btn-hover);
+  transform: translateY(-1px);
+}
+
+.sofContact__btn:active {
+  transform: translateY(0px);
+}
+
+.sofContact__status {
+  margin: 8px 0 0;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.sofContact__status--success {
+  color: #2e6b3f;
+}
+
+.sofContact__status--error {
+  color: #8a2f2f;
+}
+
+.sofContact__hint {
+  margin: 10px 0 0;
+  font-size: 12px;
+  color: rgba(111, 106, 100, 0.9);
+}
+
+.sofContact__social {
+  margin-top: 18px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.sofContact__socialBtn {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  border: 1px solid var(--sof-line);
+  background: rgba(255, 255, 255, 0.18);
+  color: var(--sof-ink);
+  transition: transform 140ms ease, background 140ms ease,
+    border-color 140ms ease;
+  text-decoration: none;
+}
+
+.sofContact__socialBtn:hover {
+  transform: translateY(-1px);
+  background: rgba(255, 255, 255, 0.28);
+  border-color: rgba(167, 122, 92, 0.65);
+}
+
+.sofContact__socialBtn svg {
+  font-size: 18px;
+}
+
+.sofContact__socialHint {
+  margin: 10px 0 0;
+  font-size: 12px;
+  color: rgba(111, 106, 100, 0.95);
+}
+
+/* Responsive */
+@media (max-width: 920px) {
+  .sofContact__heroGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .sofContact__bodyGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .sofContact__form {
+    width: 100%;
+  }
+}
+
+@media (max-width: 520px) {
+  .sofContact__row {
+    grid-template-columns: 1fr;
+  }
+
+  .sofContact__btn {
+    width: 160px;
+  }
+}
