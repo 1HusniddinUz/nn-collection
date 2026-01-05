@@ -2,7 +2,7 @@
 
 :root {
   --sof-line: rgba(215, 199, 182, 0.9);
-  --sof-sand: #bdb1a2;
+  --sof-sandd: #bdb1a2;
 
   --sof-ink: rgba(47, 43, 39, 0.92);
   --sof-muted: rgba(111, 106, 100, 0.95);
@@ -14,7 +14,7 @@
 
 #sofFooter {
   width: 100%;
-  background: var(--sof-sand);
+  background: var(--sof-sandd);
   border-top: 1px solid var(--sof-line);
 }
 

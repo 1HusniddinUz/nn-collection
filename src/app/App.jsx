@@ -9,7 +9,28 @@ import About from "../pages/About.jsx";
 import Contact from "../pages/Contact.jsx";
 import Marketplaces from "../pages/Marketplaces.jsx";
 import Footer from "../components/layout/Footer.jsx";
+
+// i18n | MULTI LANG
+import i18n from "i18next";
+import { initReactI18next } from "react-i18next";
+
+import translationsUz from "../locales/translationsUz.js";
+import translationsEn from "../locales/translationsEn.js";
+import translationsRu from "../locales/translationsRu.js";
+import translationsFr from "../locales/translationsFr.js";
+import translationsTr from "../locales/translationsTr.js";
 function App() {
+    i18n.use(initReactI18next).init({
+    resources: {
+      uz: { translation: translationsUz },
+      tr: { translation: translationsTr },
+      ru: { translation: translationsRu },
+      fr: { translation: translationsFr },
+      en: { translation: translationsEn },
+    },
+    lng: "uz",
+    fallbackLng: "uz",
+  });
   return (
     <>
       <Header />

@@ -1,34 +1,13 @@
 import { useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
 import "../assets/styles/Products.css";
 
-function svgPlaceholder({ title = "SOF KARAKUL", a = "#caa07b", b = "#3a2e27" }) {
-  const svg = `
-  <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900">
-    <defs>
-      <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stop-color="${a}"/>
-        <stop offset="1" stop-color="${b}"/>
-      </linearGradient>
-      <filter id="grain">
-        <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" stitchTiles="stitch"/>
-        <feColorMatrix type="saturate" values="0"/>
-        <feComponentTransfer>
-          <feFuncA type="table" tableValues="0 0.18"/>
-        </feComponentTransfer>
-      </filter>
-    </defs>
-    <rect width="1200" height="900" fill="url(#g)"/>
-    <rect width="1200" height="900" filter="url(#grain)" opacity="0.35"/>
-    <rect x="70" y="70" width="1060" height="760" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.18)"/>
-    <text x="90" y="155" fill="rgba(255,255,255,0.9)" font-size="44" font-family="Arial, sans-serif" letter-spacing="2">
-      ${title}
-    </text>
-    <text x="90" y="210" fill="rgba(255,255,255,0.75)" font-size="20" font-family="Arial, sans-serif">
-      Premium karakul wear • Placeholder image
-    </text>
-  </svg>`;
-  return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
-}
+import shuba from "../assets/images/qora.png";
+import norka from "../assets/images/norka.png";
+import grey from "../assets/images/grey.png";
+import brown from "../assets/images/brown.png";
+import grey1 from "../assets/images/grey1.png";
+import orange from "../assets/images/orange.png";
 
 // Local (same-origin) rasm bo'lsa: canvas orqali average color ishlaydi.
 // Cross-origin rasm bo'lsa: fallback rang ishlatiladi.
@@ -44,7 +23,10 @@ function getAverageColorFromImage(imgEl, sample = 28) {
     ctx.drawImage(imgEl, 0, 0, sample, sample);
     const { data } = ctx.getImageData(0, 0, sample, sample);
 
-    let r = 0, g = 0, b = 0, count = 0;
+    let r = 0,
+      g = 0,
+      b = 0,
+      count = 0;
 
     for (let i = 0; i < data.length; i += 4) {
       const alpha = data[i + 3];
@@ -62,15 +44,19 @@ function getAverageColorFromImage(imgEl, sample = 28) {
 
     // Overlay ko‘rinishi yumshoq bo‘lsin (premium)
     const soften = (x) => Math.round((x + 255) / 2); // lighten a bit
-    const rr = soften(r), gg = soften(g), bb = soften(b);
+    const rr = soften(r),
+      gg = soften(g),
+      bb = soften(b);
 
     const overlayStrong = `rgba(${rr}, ${gg}, ${bb}, 0.58)`;
     const overlaySoft = `rgba(${rr}, ${gg}, ${bb}, 0.18)`;
 
     // Text kontrast (luminance)
     const lum = (0.2126 * rr + 0.7152 * gg + 0.0722 * bb) / 255;
-    const fg = lum < 0.62 ? "rgba(255,255,255,0.92)" : "rgba(22,18,16,0.92)";
-    const fgMuted = lum < 0.62 ? "rgba(255,255,255,0.72)" : "rgba(22,18,16,0.62)";
+    const fg =
+      lum < 0.62 ? "rgba(255,255,255,0.92)" : "rgba(22,18,16,0.92)";
+    const fgMuted =
+      lum < 0.62 ? "rgba(255,255,255,0.72)" : "rgba(22,18,16,0.62)";
 
     return { overlayStrong, overlaySoft, fg, fgMuted };
   } catch {
@@ -78,7 +64,7 @@ function getAverageColorFromImage(imgEl, sample = 28) {
   }
 }
 
-function ProductCard({ item }) {
+function ProductCard({ item, name, price }) {
   const [theme, setTheme] = useState({
     overlayStrong: item.overlayStrong,
     overlaySoft: item.overlaySoft,
@@ -102,12 +88,12 @@ function ProductCard({ item }) {
         "--fg-muted": theme.fgMuted,
       }}
       tabIndex={0}
-      aria-label={`${item.name}, ${item.price}`}
+      aria-label={`${name}, ${price}`}
     >
       <img
         className="sofProductCard__img"
         src={item.image}
-        alt={item.name}
+        alt={name}
         loading="lazy"
         onLoad={onImgLoad}
       />
@@ -117,8 +103,8 @@ function ProductCard({ item }) {
         <div className="sofProductCard__plus">+</div>
 
         <div className="sofProductCard__meta">
-          <div className="sofProductCard__name">{item.name}</div>
-          <div className="sofProductCard__price">{item.price}</div>
+          <div className="sofProductCard__name">{name}</div>
+          <div className="sofProductCard__price">{price}</div>
         </div>
       </div>
     </article>
@@ -126,59 +112,61 @@ function ProductCard({ item }) {
 }
 
 export default function Products() {
+  const { t } = useTranslation();
+
   const items = useMemo(() => {
     return [
       {
         id: 1,
         slot: "slot-a",
-        name: "Karakul shuba",
-        price: "Narxi: so‘rov asosida",
-        image: svgPlaceholder({ a: "#caa07b", b: "#2d2621" }),
+        nameKey: "product_karakul_shuba",
+        priceValue: "500$",
+        image: shuba,
         overlayStrong: "rgba(202,160,123,0.58)",
         overlaySoft: "rgba(202,160,123,0.18)",
       },
       {
         id: 2,
         slot: "slot-b",
-        name: "Karakul nimcha",
-        price: "Narxi: so‘rov asosida",
-        image: svgPlaceholder({ a: "#a78162", b: "#1f1b18" }),
+        nameKey: "product_karakul_pisesi",
+        priceValue: "300$",
+        image: norka,
         overlayStrong: "rgba(167,129,98,0.58)",
         overlaySoft: "rgba(167,129,98,0.18)",
       },
       {
         id: 3,
         slot: "slot-c",
-        name: "Bosh kiyim (telpak)",
-        price: "Narxi: so‘rov asosida",
-        image: svgPlaceholder({ a: "#b58b6b", b: "#3b2e26" }),
+        nameKey: "product_telpak",
+        priceValue: "400$",
+        image: grey,
         overlayStrong: "rgba(181,139,107,0.58)",
         overlaySoft: "rgba(181,139,107,0.18)",
       },
       {
         id: 4,
         slot: "slot-d",
-        name: "Nimcha — klassik",
-        price: "Narxi: so‘rov asosida",
-        image: svgPlaceholder({ a: "#7f6a5d", b: "#201b17" }),
+        nameKey: "product_nimcha_karakul",
+        priceValue: "400$",
+        image: brown,
         overlayStrong: "rgba(127,106,93,0.58)",
         overlaySoft: "rgba(127,106,93,0.18)",
       },
       {
         id: 5,
         slot: "slot-e",
-        name: "Shuba — premium",
-        price: "Narxi: so‘rov asosida",
-        image: svgPlaceholder({ a: "#c7b39d", b: "#3a2e27" }),
+        nameKey: "product_yaktak_atlas",
+        priceValue: "200 000 so‘m",
+        image: grey1,
         overlayStrong: "rgba(199,179,157,0.58)",
         overlaySoft: "rgba(199,179,157,0.18)",
       },
       {
         id: 6,
         slot: "slot-f",
-        name: "Bosh kiyim — variant",
-        price: "Narxi: so‘rov asosida",
-        image: svgPlaceholder({ a: "#a18a7a", b: "#241f1b" }),
+        nameKey: "product_chopon_anor_gulli",
+        priceValue: "300 000 so‘m",
+        image: orange,
         overlayStrong: "rgba(161,138,122,0.58)",
         overlaySoft: "rgba(161,138,122,0.18)",
       },
@@ -190,17 +178,18 @@ export default function Products() {
       <section className="sofProducts__wrap">
         <div className="sofProducts__container">
           <div className="sofProducts__head">
-            <h1 className="sofProducts__title">Products</h1>
-            <p className="sofProducts__sub">
-              Karakul terisidan shuba, nimcha va bosh kiyimlar. Model va narx bo‘yicha
-              aniqlik uchun bog‘laning.
-            </p>
+            <h1 className="sofProducts__title">{t("products_title")}</h1>
+            <p className="sofProducts__sub">{t("products_sub")}</p>
           </div>
 
           <div className="sofProducts__grid">
-            {items.map((it) => (
-              <ProductCard key={it.id} item={it} />
-            ))}
+            {items.map((it) => {
+              const name = t(it.nameKey);
+              const price = `${t("price_label")} ${it.priceValue}`;
+              return (
+                <ProductCard key={it.id} item={it} name={name} price={price} />
+              );
+            })}
           </div>
         </div>
       </section>

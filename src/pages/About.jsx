@@ -1,51 +1,44 @@
 import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import "../assets/styles/About.css";
+import grey from "../assets/images/grey.png";
 
 export default function About() {
-  // Vaqtinchalik, faoliyatga mos rasm (keyin o'zingiz local rasmga almashtirasiz)
-  const aboutImg =
-    "https://images.unsplash.com/photo-1520975682031-a16bf99c3b6e?auto=format&fit=crop&w=1400&q=80";
+  const { t } = useTranslation();
 
   return (
-    <main className="sofAbout" aria-label="SOF KARAKUL haqida sahifa">
+    <main className="sofAbout" aria-label={t("about_aria")}>
       <section className="sofAbout__section">
         <div className="sofAbout__container sofAbout__grid">
           {/* LEFT: IMAGE */}
           <div className="sofAbout__imageWrap">
             <img
               className="sofAbout__image"
-              src={aboutImg}
-              alt="SOF KARAKUL — tikuvchilik ustaxonasi muhiti"
+              src={grey}
+              alt={t("about_img_alt")}
               loading="lazy"
             />
           </div>
 
           {/* RIGHT: TEXT */}
           <div className="sofAbout__content">
-            <p className="sofAbout__eyebrow">About</p>
+            <p className="sofAbout__eyebrow">{t("about_eyebrow")}</p>
 
-            <h1 className="sofAbout__title">Hunarmand haqida</h1>
+            <h1 className="sofAbout__title">{t("about_title")}</h1>
 
             <p className="sofAbout__text">
-              <b>Yodgarova Nigora Shaydullayevna</b> — 1995-yildan buyon tikuvchilik
-              yo‘nalishida faoliyat yuritib kelayotgan hunarmand. U qorako‘l terisidan
-              bosh kiyimlar, shuningdek turli xil kiyimlarni tikishga ixtisoslashgan.
+              <b>{t("about_name_bold")}</b> {t("about_p1")}
             </p>
 
-            <p className="sofAbout__text">
-              Faoliyat jarayonida buyurtmachining ehtiyoj va istaklariga mas’uliyat bilan
-              yondashish, material sifati hamda tikuv aniqligiga ustuvor e’tibor berish
-              tamoyillari asosiy o‘rinda turadi. Har bir buyurtma bo‘yicha model, o‘lcham va
-              dizayn tafsilotlari kelishilgan holda ishlab chiqiladi.
-            </p>
+            <p className="sofAbout__text">{t("about_p2")}</p>
 
             <p className="sofAbout__text">
-              Manzil: <b>Buxoro viloyati, Buxoro shahri, Imom Buxoriy MFY, M. Usmon ko‘chasi, 19-uy</b>.
-              Buyurtma va hamkorlik masalalari bo‘yicha bog‘lanish uchun kontakt sahifasiga o‘ting.
+              {t("about_address_label")}{" "}
+              <b>{t("about_address_value")}</b>. {t("about_p3")}
             </p>
 
             <Link className="sofAbout__btn" to="/contact">
-              Contact Me
+              {t("about_cta")}
             </Link>
           </div>
         </div>

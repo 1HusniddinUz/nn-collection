@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { FaInstagram, FaFacebookF, FaTelegramPlane } from "react-icons/fa";
+import { useTranslation } from "react-i18next";
 import "../assets/styles/Contact.css";
 
 const TO_EMAIL = "nigoraadgarova872@gmail.com";
@@ -12,10 +13,15 @@ const initialForm = {
 };
 
 export default function Contact() {
+  const { t } = useTranslation();
+
   const [form, setForm] = useState(initialForm);
   const [status, setStatus] = useState({ type: "", text: "" });
 
-  const emailOk = useMemo(() => /\S+@\S+\.\S+/.test(form.email.trim()), [form.email]);
+  const emailOk = useMemo(
+    () => /\S+@\S+\.\S+/.test(form.email.trim()),
+    [form.email]
+  );
 
   const isValid = useMemo(() => {
     return (
@@ -38,43 +44,46 @@ export default function Contact() {
     if (!isValid) {
       setStatus({
         type: "error",
-        text: "Iltimos, barcha maydonlarni to‘g‘ri to‘ldiring (xabar kamida 10 ta belgi).",
+        text: t("contact_error_invalid"),
       });
       return;
     }
 
-    const subject = `SOF KARAKUL — Contact so'rovi (${form.firstName} ${form.lastName})`;
+    const subject = t("contact_mail_subject", {
+      firstName: form.firstName,
+      lastName: form.lastName,
+    });
 
-    const body =
-      `Yangi so'rov (SOF KARAKUL)\n\n` +
-      `Ism: ${form.firstName}\n` +
-      `Familiya: ${form.lastName}\n` +
-      `Email: ${form.email}\n\n` +
-      `Xabar:\n${form.message}\n`;
+    const body = t("contact_mail_body", {
+      firstName: form.firstName,
+      lastName: form.lastName,
+      email: form.email,
+      message: form.message,
+    });
 
-    const mailto = `mailto:${TO_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    const mailto = `mailto:${TO_EMAIL}?subject=${encodeURIComponent(
+      subject
+    )}&body=${encodeURIComponent(body)}`;
 
-    // Email client ochiladi (Gmail web default bo‘lsa ham ishlashi mumkin)
     window.location.href = mailto;
 
     setStatus({
       type: "success",
-      text: "Email oynasi ochildi. Yuborishni tasdiqlasangiz, so‘rov borib tushadi.",
+      text: t("contact_success_opened"),
     });
 
     setForm(initialForm);
   };
 
   return (
-    <main className="sofContact" aria-label="SOF KARAKUL contact page">
+    <main className="sofContact" aria-label={t("contact_aria")}>
       {/* HERO */}
       <section className="sofContact__hero">
         <div className="sofContact__container sofContact__heroGrid">
-          <h1 className="sofContact__heroTitle">Buyurtmalar uchun ochiqmiz.</h1>
+          <h1 className="sofContact__heroTitle">{t("contact_hero_title")}</h1>
 
           <p className="sofContact__heroText">
-            <strong>SOF KARAKUL</strong> — karakul terisidan <b>shuba</b> va <b>nimcha</b> tikish.
-            Model, o‘lcham, rang va muddatni yozing — biz Sizga “premium service” bilan qaytamiz.
+            <strong>SOF KARAKUL</strong> — {t("contact_hero_text")}
           </p>
         </div>
       </section>
@@ -83,11 +92,8 @@ export default function Contact() {
       <section className="sofContact__body">
         <div className="sofContact__container sofContact__bodyGrid">
           <div className="sofContact__left">
-            <h2 className="sofContact__title">Bog‘lanish</h2>
-            <p className="sofContact__subtitle">
-              Narx, o‘lcham, tikuv muddati, yetkazib berish — hammasi bo‘yicha yozavering.
-              Biz tezda siz bilan bog‘lanamiz .
-            </p>
+            <h2 className="sofContact__title">{t("contact_title")}</h2>
+            <p className="sofContact__subtitle">{t("contact_subtitle")}</p>
 
             {/* SOCIALS */}
             <div className="sofContact__social">
@@ -125,9 +131,7 @@ export default function Contact() {
               </a>
             </div>
 
-            <p className="sofContact__socialHint">
-              Ijtimoiy tarmoqlarda ham bemalol yozishingiz mumkin.
-            </p>
+            <p className="sofContact__socialHint">{t("contact_social_hint")}</p>
           </div>
 
           <div className="sofContact__right">
@@ -135,14 +139,14 @@ export default function Contact() {
               <div className="sofContact__row">
                 <div className="sofContact__field">
                   <label className="sofContact__label" htmlFor="firstName">
-                    Ism <span aria-hidden="true">*</span>
+                    {t("contact_firstname")} <span aria-hidden="true">*</span>
                   </label>
                   <input
                     id="firstName"
                     name="firstName"
                     type="text"
                     autoComplete="given-name"
-                    placeholder="Ism"
+                    placeholder={t("contact_firstname_ph")}
                     value={form.firstName}
                     onChange={onChange}
                     required
@@ -152,14 +156,14 @@ export default function Contact() {
 
                 <div className="sofContact__field">
                   <label className="sofContact__label" htmlFor="lastName">
-                    Familiya <span aria-hidden="true">*</span>
+                    {t("contact_lastname")} <span aria-hidden="true">*</span>
                   </label>
                   <input
                     id="lastName"
                     name="lastName"
                     type="text"
                     autoComplete="family-name"
-                    placeholder="Familiya"
+                    placeholder={t("contact_lastname_ph")}
                     value={form.lastName}
                     onChange={onChange}
                     required
@@ -170,14 +174,14 @@ export default function Contact() {
 
               <div className="sofContact__field">
                 <label className="sofContact__label" htmlFor="email">
-                  Email <span aria-hidden="true">*</span>
+                  {t("contact_email")} <span aria-hidden="true">*</span>
                 </label>
                 <input
                   id="email"
                   name="email"
                   type="email"
                   autoComplete="email"
-                  placeholder="example@gmail.com"
+                  placeholder={t("contact_email_ph")}
                   value={form.email}
                   onChange={onChange}
                   required
@@ -187,12 +191,12 @@ export default function Contact() {
 
               <div className="sofContact__field">
                 <label className="sofContact__label" htmlFor="message">
-                  Xabar <span aria-hidden="true">*</span>
+                  {t("contact_message")} <span aria-hidden="true">*</span>
                 </label>
                 <textarea
                   id="message"
                   name="message"
-                  placeholder="Masalan: Nimcha modeli, o‘lcham, rang, yetkazish manzili..."
+                  placeholder={t("contact_message_ph")}
                   value={form.message}
                   onChange={onChange}
                   required
@@ -212,12 +216,10 @@ export default function Contact() {
               ) : null}
 
               <button className="sofContact__btn" type="submit">
-                Yuborish
+                {t("contact_btn_send")}
               </button>
 
-              <p className="sofContact__hint">
-                * Eslatma: “Yuborish” bosilganda email ilovangiz ochiladi — so‘ng “Send”ni u yerda tasdiqlaysiz.
-              </p>
+              <p className="sofContact__hint">{t("contact_hint")}</p>
             </form>
           </div>
         </div>

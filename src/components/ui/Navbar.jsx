@@ -3,16 +3,20 @@ import { NavLink, useLocation } from "react-router-dom";
 import { FiMenu, FiX, FiPlus, FiMinus } from "react-icons/fi";
 import { FaInstagram, FaFacebookF, FaTelegramPlane } from "react-icons/fa";
 import "../../assets/styles/Navbar.css";
+import { useTranslation } from "react-i18next";
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [workOpen, setWorkOpen] = useState(false);
   const location = useLocation();
 
-  const navClass = ({ isActive }) => (isActive ? "sofNav__link is-active" : "sofNav__link");
+  const { t, i18n } = useTranslation();
+
+  const navClass = ({ isActive }) =>
+    isActive ? "sofNav__link is-active" : "sofNav__link";
 
   const leftOverlayItems = useMemo(
-    () => ["Shubalar", "Nimchalar", "Bosh kiyimlar"],
+    () => ["Shubalar", "Nimchalar"],
     []
   );
 
@@ -46,20 +50,28 @@ export default function Navbar() {
     <>
       <header className="sofNav" role="banner">
         <div className="sofNav__container">
-          <NavLink to="/" className="sofNav__brand" aria-label="SOF KARAKUL home">
+          <NavLink
+            to="/"
+            className="sofNav__brand"
+            aria-label="SOF KARAKUL home"
+          >
             SOF KARAKUL
           </NavLink>
 
           <div className="sofNav__right">
             {/* xohlasangiz select qoladi (minimal) */}
-            <select className="sofNav__lang" defaultValue="uz" aria-label="Language">
-              <option value="uz">UZ</option>
-              <option value="en">EN</option>
-              <option value="ru">RU</option>
-              <option value="tr">TR</option>
-              <option value="fr">FR</option>
+            <select
+              id="select"
+              className="sofNav__lang"
+              onChange={(e) => i18n.changeLanguage(e.target.value)}
+              defaultValue="uz"
+            >
+              <option value="uz">🇺🇿 O'zbek</option>
+              <option value="ru">🇷🇺 Русский</option>
+              <option value="en">🇬🇧 English</option>
+              <option value="tr">🇹🇷 Türkçe</option>
+              <option value="fr">🇫🇷 Français</option>
             </select>
-
             {/* Cart yo‘q. Faqat menu */}
             <button
               className="sofNav__iconBtn"
@@ -106,34 +118,39 @@ export default function Navbar() {
 
             <nav className="sofDrawer__nav" aria-label="Main menu">
               <NavLink to="/" className={navClass}>
-                HOME
+                {t(`home`)}
               </NavLink>
 
               {/* WORK +  (Products + Marketplaces) */}
               <button
                 type="button"
-                className={`sofNav__link sofNav__linkBtn ${workOpen ? "is-active" : ""}`}
+                className={`sofNav__link sofNav__linkBtn ${
+                  workOpen ? "is-active" : ""
+                }`}
                 onClick={() => setWorkOpen((p) => !p)}
                 aria-expanded={workOpen}
               >
-                WORK <span className="sofNav__plus">{workOpen ? <FiMinus /> : <FiPlus />}</span>
+                {t(`catalog`)}{" "}
+                <span className="sofNav__plus">
+                  {workOpen ? <FiMinus /> : <FiPlus />}
+                </span>
               </button>
 
               <div className={`sofDrawer__sub ${workOpen ? "is-open" : ""}`}>
                 <NavLink to="/products" className="sofDrawer__subLink">
-                  Products
+                  {t(`products`)}
                 </NavLink>
                 <NavLink to="/marketplaces" className="sofDrawer__subLink">
-                  Marketplaces
+                  {t(`marketplaces`)}
                 </NavLink>
               </div>
 
               <NavLink to="/about" className={navClass}>
-                ABOUT
+                {t(`about`)}
               </NavLink>
 
               <NavLink to="/contact" className={navClass}>
-                CONTACT
+                {t(`contact`)}
               </NavLink>
             </nav>
 
@@ -170,9 +187,7 @@ export default function Navbar() {
                 </a>
               </div>
 
-              <div className="sofDrawer__mini">
-                Minimal. Premium. No noise.
-              </div>
+              <div className="sofDrawer__mini">Minimal. Premium. No noise.</div>
             </div>
           </div>
         </div>

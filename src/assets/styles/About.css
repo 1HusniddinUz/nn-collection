@@ -41,7 +41,7 @@
 
 .sofAbout__image {
   width: 100%;
-  height: auto;
+  height: 560px;
   aspect-ratio: 4 / 3;
   object-fit: cover;
   border-radius: 6px;
