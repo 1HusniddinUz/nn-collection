@@ -1,7 +1,10 @@
-import { useMemo, useState } from "react";
+import { useMemo, useState, useEffect } from "react";
 import { FaInstagram, FaFacebookF, FaTelegramPlane } from "react-icons/fa";
 import { useTranslation } from "react-i18next";
 import "../assets/styles/Contact.css";
+
+import AOS from "aos";
+import "aos/dist/aos.css";
 
 const TO_EMAIL = "nigoraadgarova872@gmail.com";
 
@@ -74,15 +77,32 @@ export default function Contact() {
 
     setForm(initialForm);
   };
-
+  useEffect(() => {
+    AOS.init({
+      duration: 500,
+      easing: "ease-out-cubic",
+      once: true,
+      offset: 20,
+    });
+  }, []);
   return (
     <main className="sofContact" aria-label={t("contact_aria")}>
       {/* HERO */}
       <section className="sofContact__hero">
         <div className="sofContact__container sofContact__heroGrid">
-          <h1 className="sofContact__heroTitle">{t("contact_hero_title")}</h1>
+          <h1
+            className="sofContact__heroTitle"
+            data-aos="fade-right"
+            data-aos-delay="500"
+          >
+            {t("contact_hero_title")}
+          </h1>
 
-          <p className="sofContact__heroText">
+          <p
+            className="sofContact__heroText"
+            data-aos="fade-left"
+            data-aos-delay="500"
+          >
             <strong>SOF KARAKUL</strong> — {t("contact_hero_text")}
           </p>
         </div>
@@ -92,8 +112,20 @@ export default function Contact() {
       <section className="sofContact__body">
         <div className="sofContact__container sofContact__bodyGrid">
           <div className="sofContact__left">
-            <h2 className="sofContact__title">{t("contact_title")}</h2>
-            <p className="sofContact__subtitle">{t("contact_subtitle")}</p>
+            <h2
+              className="sofContact__title"
+              data-aos="fade-right"
+              data-aos-delay="800"
+            >
+              {t("contact_title")}
+            </h2>
+            <p
+              className="sofContact__subtitle"
+              data-aos="fade-right"
+              data-aos-delay="900"
+            >
+              {t("contact_subtitle")}
+            </p>
 
             {/* SOCIALS */}
             <div className="sofContact__social">
@@ -104,6 +136,8 @@ export default function Contact() {
                 rel="noreferrer"
                 aria-label="SOF KARAKUL Facebook"
                 title="Facebook"
+                data-aos="fade-right"
+                data-aos-delay="1000"
               >
                 <FaFacebookF />
               </a>
@@ -115,6 +149,8 @@ export default function Contact() {
                 rel="noreferrer"
                 aria-label="SOF KARAKUL Instagram"
                 title="Instagram"
+                data-aos="fade-right"
+                data-aos-delay="900"
               >
                 <FaInstagram />
               </a>
@@ -126,18 +162,26 @@ export default function Contact() {
                 rel="noreferrer"
                 aria-label="SOF KARAKUL Telegram"
                 title="Telegram"
+                data-aos="fade-right"
+                data-aos-delay="800"
               >
                 <FaTelegramPlane />
               </a>
             </div>
 
-            <p className="sofContact__socialHint">{t("contact_social_hint")}</p>
+            <p
+              className="sofContact__socialHint"
+              data-aos="fade-right"
+              data-aos-delay="1100"
+            >
+              {t("contact_social_hint")}
+            </p>
           </div>
 
           <div className="sofContact__right">
             <form className="sofContact__form" onSubmit={onSubmit} noValidate>
               <div className="sofContact__row">
-                <div className="sofContact__field">
+                <div className="sofContact__field" data-aos="fade-left" data-aos-delay="500">
                   <label className="sofContact__label" htmlFor="firstName">
                     {t("contact_firstname")} <span aria-hidden="true">*</span>
                   </label>
@@ -154,7 +198,7 @@ export default function Contact() {
                   />
                 </div>
 
-                <div className="sofContact__field">
+                <div className="sofContact__field" data-aos="fade-left" data-aos-delay="700">
                   <label className="sofContact__label" htmlFor="lastName">
                     {t("contact_lastname")} <span aria-hidden="true">*</span>
                   </label>
@@ -172,7 +216,7 @@ export default function Contact() {
                 </div>
               </div>
 
-              <div className="sofContact__field">
+              <div className="sofContact__field" data-aos="fade-left" data-aos-delay="900">
                 <label className="sofContact__label" htmlFor="email">
                   {t("contact_email")} <span aria-hidden="true">*</span>
                 </label>
@@ -189,7 +233,7 @@ export default function Contact() {
                 />
               </div>
 
-              <div className="sofContact__field">
+              <div className="sofContact__field" data-aos="fade-left" data-aos-delay="1000">
                 <label className="sofContact__label" htmlFor="message">
                   {t("contact_message")} <span aria-hidden="true">*</span>
                 </label>
@@ -215,11 +259,11 @@ export default function Contact() {
                 </p>
               ) : null}
 
-              <button className="sofContact__btn" type="submit">
+              <button className="sofContact__btn" type="submit" data-aos="fade-left" data-aos-delay="1200" > 
                 {t("contact_btn_send")}
               </button>
 
-              <p className="sofContact__hint">{t("contact_hint")}</p>
+              <p className="sofContact__hint" data-aos="fade-left" data-aos-delay="1400" >{t("contact_hint")}</p>
             </form>
           </div>
         </div>

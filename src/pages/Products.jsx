@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo, useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import "../assets/styles/Products.css";
 
@@ -8,6 +8,9 @@ import grey from "../assets/images/grey.png";
 import brown from "../assets/images/brown.png";
 import grey1 from "../assets/images/grey1.png";
 import orange from "../assets/images/orange.png";
+
+import AOS from "aos";
+import "aos/dist/aos.css";
 
 // Local (same-origin) rasm bo'lsa: canvas orqali average color ishlaydi.
 // Cross-origin rasm bo'lsa: fallback rang ishlatiladi.
@@ -53,8 +56,7 @@ function getAverageColorFromImage(imgEl, sample = 28) {
 
     // Text kontrast (luminance)
     const lum = (0.2126 * rr + 0.7152 * gg + 0.0722 * bb) / 255;
-    const fg =
-      lum < 0.62 ? "rgba(255,255,255,0.92)" : "rgba(22,18,16,0.92)";
+    const fg = lum < 0.62 ? "rgba(255,255,255,0.92)" : "rgba(22,18,16,0.92)";
     const fgMuted =
       lum < 0.62 ? "rgba(255,255,255,0.72)" : "rgba(22,18,16,0.62)";
 
@@ -113,6 +115,15 @@ function ProductCard({ item, name, price }) {
 
 export default function Products() {
   const { t } = useTranslation();
+
+  useEffect(() => {
+    AOS.init({
+      duration: 500,
+      easing: "ease-out-cubic",
+      once: true,
+      offset: 20,
+    });
+  }, []);
 
   const items = useMemo(() => {
     return [
@@ -178,11 +189,27 @@ export default function Products() {
       <section className="sofProducts__wrap">
         <div className="sofProducts__container">
           <div className="sofProducts__head">
-            <h1 className="sofProducts__title">{t("products_title")}</h1>
-            <p className="sofProducts__sub">{t("products_sub")}</p>
+            <h1
+              className="sofProducts__title"
+              data-aos="fade-right"
+              data-aos-delay="400"
+            >
+              {t("products_title")}
+            </h1>
+            <p
+              className="sofProducts__sub"
+              data-aos="fade-right"
+              data-aos-delay="500"
+            >
+              {t("products_sub")}
+            </p>
           </div>
 
-          <div className="sofProducts__grid">
+          <div
+            className="sofProducts__grid"
+            data-aos="fade-up"
+            data-aos-delay="500"
+          >
             {items.map((it) => {
               const name = t(it.nameKey);
               const price = `${t("price_label")} ${it.priceValue}`;

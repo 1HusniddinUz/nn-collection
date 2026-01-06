@@ -11,6 +11,35 @@ const translationsEn = {
   contact: "Contact",
 
   // =====================
+  // Home page (SOF KARAKUL)
+  // =====================
+  home_aria: "SOF KARAKUL home page",
+
+  home_tag_brand: "SOF KARAKUL",
+  home_tag_collection: "Collection",
+
+  home_all_section_aria: "Main collection — coats & vests",
+  home_all_title_left: "Coats",
+  home_all_title_right: "Vests",
+  home_all_text:
+    "Karakul fur coats and vests — refined presence, precise tailoring, and a careful approach. Each piece is made to order with an agreed model and measurements.",
+
+  home_btn_products: "Products",
+  home_btn_contact: "Contact",
+
+  home_shuba_section_aria: "Coats section",
+  home_shuba_text:
+    "Classic and modern coat designs. A tailored approach to materials, silhouette, measurements, and the final look.",
+
+  home_nimcha_section_aria: "Vests section",
+  home_nimcha_text:
+    "Lightweight and comfortable vests — suitable for everyday wear and special occasions. Color and detailing can be customized upon request.",
+
+  home_btn_view_products: "View products",
+  home_btn_marketplaces: "Marketplaces",
+  home_btn_order_now: "Order now",
+
+  // =====================
   // Drawer / Menu
   // =====================
   shubalar: "Coats",
@@ -96,8 +125,7 @@ const translationsEn = {
   contact_subtitle:
     "Pricing, sizing, production time, delivery — feel free to ask anything. We will contact you shortly.",
 
-  contact_social_hint:
-    "You can also message us on social networks.",
+  contact_social_hint: "You can also message us on social networks.",
 
   contact_firstname: "First name",
   contact_lastname: "Last name",
@@ -129,6 +157,16 @@ const translationsEn = {
 
   contact_mail_body:
     "New request (SOF KARAKUL)\n\nFirst name: {{firstName}}\nLast name: {{lastName}}\nEmail: {{email}}\n\nMessage:\n{{message}}\n",
+
+  mp_btn_open: "View products",
+  mp_meta_local: "3 products",
+
+  mpd_aria: "SOF KARAKUL marketplace products",
+  mpd_back: "Back",
+  mpd_title: "{{name}} products",
+  mpd_text:
+    "Below are selected products on the {{name}} platform. Click a product card to open the official page.",
+  mpd_btn_external: "Open on site",
 };
 
 export default translationsEn;

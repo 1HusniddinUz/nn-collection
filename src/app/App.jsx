@@ -19,6 +19,7 @@ import translationsEn from "../locales/translationsEn.js";
 import translationsRu from "../locales/translationsRu.js";
 import translationsFr from "../locales/translationsFr.js";
 import translationsTr from "../locales/translationsTr.js";
+import MarketplaceDetails from "../pages/MarketplaceDetails.jsx";
 function App() {
     i18n.use(initReactI18next).init({
     resources: {
@@ -39,6 +40,7 @@ function App() {
         <Route path="/" element={<Home />} />
         <Route path="/products" element={<Products />} />
         <Route path="/marketplaces" element={<Marketplaces />} />
+        <Route path="/marketplaces/:id" element={<MarketplaceDetails />} />
         <Route path="/about" element={<About />} />
         <Route path="/contact" element={<Contact />} />
       </Routes>

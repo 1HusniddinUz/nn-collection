@@ -11,6 +11,35 @@ const translationsUz = {
   contact: "Kontaktlar",
 
   // =====================
+  // Home page (SOF KARAKUL)
+  // =====================
+  home_aria: "SOF KARAKUL bosh sahifa",
+
+  home_tag_brand: "SOF KARAKUL",
+  home_tag_collection: "Kolleksiya",
+
+  home_all_section_aria: "Umumiy kolleksiya — shuba va nimcha",
+  home_all_title_left: "Shubalar",
+  home_all_title_right: "Nimchalar",
+  home_all_text:
+    "Qorako‘l terisidan tikiladigan shuba va nimchalar — nafis ko‘rinish, aniq tikuv va ehtiyotkor yondashuv. Buyurtma bo‘yicha model va o‘lcham kelishilgan holda tayyorlanadi.",
+
+  home_btn_products: "Mahsulotlar",
+  home_btn_contact: "Bog‘lanish",
+
+  home_shuba_section_aria: "Shubalar bo‘limi",
+  home_shuba_text:
+    "Klassik va zamonaviy modeldagi shubalar. Material tanlovi, fason, o‘lcham va yakuniy ko‘rinish bo‘yicha individual yondashuv.",
+
+  home_nimcha_section_aria: "Nimchalar bo‘limi",
+  home_nimcha_text:
+    "Yengil va qulay nimchalar: kundalik va marosim uslubi uchun mos. Buyurtma bo‘yicha rang va detal tanlovi mumkin.",
+
+  home_btn_view_products: "Mahsulotlarni ko‘rish",
+  home_btn_marketplaces: "Marketpleyslar",
+  home_btn_order_now: "Buyurtma berish",
+
+  // =====================
   // Drawer / Menu (agar keyin t()ga o‘tkazsangiz)
   // =====================
   shubalar: "Shubalar",
@@ -141,6 +170,16 @@ const translationsUz = {
 
   contact_mail_body:
     "Yangi so‘rov (SOF KARAKUL)\n\nIsm: {{firstName}}\nFamiliya: {{lastName}}\nEmail: {{email}}\n\nXabar:\n{{message}}\n",
+
+  mp_btn_open: "Mahsulotlarni ko‘rish",
+  mp_meta_local: "3 ta mahsulot",
+
+  mpd_aria: "SOF KARAKUL marketpleys mahsulotlari",
+  mpd_back: "Orqaga",
+  mpd_title: "{{name}} mahsulotlari",
+  mpd_text:
+    "Quyida {{name}} platformasidagi tanlangan mahsulotlar keltirilgan. Har bir mahsulot kartasini bosib, rasmiy sahifaga o‘tasiz.",
+  mpd_btn_external: "Saytda ochish",
 };
 
 export default translationsUz;

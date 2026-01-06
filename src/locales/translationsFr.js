@@ -11,6 +11,35 @@ const translationsFr = {
   contact: "Contact",
 
   // =====================
+  // Page d’accueil (SOF KARAKUL)
+  // =====================
+  home_aria: "Page d’accueil SOF KARAKUL",
+
+  home_tag_brand: "SOF KARAKUL",
+  home_tag_collection: "Collection",
+
+  home_all_section_aria: "Collection principale — manteaux & gilets",
+  home_all_title_left: "Manteaux",
+  home_all_title_right: "Gilets",
+  home_all_text:
+    "Manteaux et gilets en fourrure de karakul — allure raffinée, couture précise et approche soignée. Chaque pièce est réalisée sur commande, avec modèle et mesures convenus.",
+
+  home_btn_products: "Produits",
+  home_btn_contact: "Contact",
+
+  home_shuba_section_aria: "Section manteaux",
+  home_shuba_text:
+    "Modèles de manteaux classiques et contemporains. Une approche sur mesure pour le choix des matières, la coupe, les mesures et le rendu final.",
+
+  home_nimcha_section_aria: "Section gilets",
+  home_nimcha_text:
+    "Gilets légers et confortables : adaptés au quotidien comme aux occasions. Choix des couleurs et des détails possible sur commande.",
+
+  home_btn_view_products: "Voir les produits",
+  home_btn_marketplaces: "Marketplaces",
+  home_btn_order_now: "Commander",
+
+  // =====================
   // Drawer / Menu
   // =====================
   shubalar: "Manteaux",
@@ -77,8 +106,7 @@ const translationsFr = {
 
   mp_note_wb: "Catalogue et commandes — sur la plateforme Wildberries.",
   mp_note_ozon: "Aperçu rapide et commande — sur la page boutique Ozon.",
-  mp_note_yandex:
-    "Consulter, comparer et commander — via Yandex Market.",
+  mp_note_yandex: "Consulter, comparer et commander — via Yandex Market.",
   mp_note_uzum: "Commande et livraison faciles — via Uzum Market.",
 
   mp_foot_text:
@@ -130,6 +158,16 @@ const translationsFr = {
 
   contact_mail_body:
     "Nouvelle demande (SOF KARAKUL)\n\nPrénom : {{firstName}}\nNom : {{lastName}}\nEmail : {{email}}\n\nMessage :\n{{message}}\n",
+
+  mp_btn_open: "Voir les produits",
+  mp_meta_local: "3 produits",
+
+  mpd_aria: "Produits SOF KARAKUL sur la marketplace",
+  mpd_back: "Retour",
+  mpd_title: "Produits sur {{name}}",
+  mpd_text:
+    "Ci-dessous, vous trouverez une sélection de produits sur la plateforme {{name}}. Cliquez sur une carte produit pour ouvrir la page officielle.",
+  mpd_btn_external: "Ouvrir sur le site",
 };
 
 export default translationsFr;

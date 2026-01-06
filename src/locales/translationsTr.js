@@ -11,6 +11,36 @@ const translationsTr = {
   contact: "İletişim",
 
   // =====================
+  // Ana Sayfa (SOF KARAKUL)
+  // =====================
+  home_aria: "SOF KARAKUL ana sayfa",
+
+  home_tag_brand: "SOF KARAKUL",
+  home_tag_collection: "Koleksiyon",
+
+  home_all_section_aria: "Ana koleksiyon — kürk mantolar ve yelekler",
+  home_all_title_left: "Kürk Mantolar",
+  home_all_title_right: "Yelekler",
+  home_all_text:
+    "Karakul kürk mantolar ve yelekler — zarif duruş, kusursuz dikiş ve özenli işçilik. Model ve ölçüler belirlenerek siparişe özel hazırlanır.",
+
+  home_btn_products: "Ürünler",
+  home_btn_contact: "İletişim",
+
+  home_shuba_section_aria: "Kürk mantolar bölümü",
+  home_shuba_text:
+    "Klasik ve modern kürk manto modelleri. Kumaş seçimi, kesim, ölçü ve son görünümde kişiye özel yaklaşım.",
+
+  home_nimcha_section_aria: "Yelekler bölümü",
+  home_nimcha_text:
+    "Hafif ve konforlu yelekler: günlük kullanım ve özel günler için uygundur. Renk ve detaylar isteğe göre özelleştirilebilir.",
+
+  home_btn_view_products: "Ürünleri görüntüle",
+  home_btn_marketplaces: "Pazaryerleri",
+  home_btn_order_now: "Şimdi sipariş ver",
+
+  
+  // =====================
   // Drawer / Menu
   // =====================
   shubalar: "Kürkler",
@@ -77,7 +107,8 @@ const translationsTr = {
 
   mp_note_wb: "Ürünler ve siparişler — Wildberries platformunda.",
   mp_note_ozon: "Hızlı görüntüleme ve sipariş — Ozon mağaza sayfasında.",
-  mp_note_yandex: "Görüntüle, karşılaştır ve sipariş ver — Yandex Market üzerinden.",
+  mp_note_yandex:
+    "Görüntüle, karşılaştır ve sipariş ver — Yandex Market üzerinden.",
   mp_note_uzum: "Kolay sipariş ve teslimat — Uzum Market üzerinden.",
 
   mp_foot_text:
@@ -96,8 +127,7 @@ const translationsTr = {
   contact_subtitle:
     "Fiyat, beden, dikim süresi, teslimat — her konuda yazabilirsiniz. En kısa sürede sizinle iletişime geçeriz.",
 
-  contact_social_hint:
-    "Sosyal medya üzerinden de rahatlıkla yazabilirsiniz.",
+  contact_social_hint: "Sosyal medya üzerinden de rahatlıkla yazabilirsiniz.",
 
   contact_firstname: "Ad",
   contact_lastname: "Soyad",
@@ -107,8 +137,7 @@ const translationsTr = {
   contact_firstname_ph: "Ad",
   contact_lastname_ph: "Soyad",
   contact_email_ph: "example@gmail.com",
-  contact_message_ph:
-    "Örneğin: yelek modeli, beden, renk, teslimat adresi...",
+  contact_message_ph: "Örneğin: yelek modeli, beden, renk, teslimat adresi...",
 
   contact_btn_send: "Gönder",
 
@@ -129,6 +158,16 @@ const translationsTr = {
 
   contact_mail_body:
     "Yeni talep (SOF KARAKUL)\n\nAd: {{firstName}}\nSoyad: {{lastName}}\nEmail: {{email}}\n\nMesaj:\n{{message}}\n",
+
+  mp_btn_open: "Ürünleri görüntüle",
+  mp_meta_local: "3 ürün",
+
+  mpd_aria: "SOF KARAKUL pazar yeri ürünleri",
+  mpd_back: "Geri",
+  mpd_title: "{{name}} ürünleri",
+  mpd_text:
+    "Aşağıda {{name}} platformundaki seçilmiş ürünler yer almaktadır. Resmî sayfaya gitmek için ürün kartına tıklayın.",
+  mpd_btn_external: "Sitede aç",
 };
 
 export default translationsTr;

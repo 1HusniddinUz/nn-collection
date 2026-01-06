@@ -11,6 +11,35 @@ const translationsRu = {
   contact: "Контакты",
 
   // =====================
+  // Главная страница (SOF KARAKUL)
+  // =====================
+  home_aria: "Главная страница SOF KARAKUL",
+
+  home_tag_brand: "SOF KARAKUL",
+  home_tag_collection: "Коллекция",
+
+  home_all_section_aria: "Основная коллекция — шубы и жилеты",
+  home_all_title_left: "Шубы",
+  home_all_title_right: "Жилеты",
+  home_all_text:
+    "Шубы и жилеты из каракуля — изысканный образ, точный пошив и бережный подход. Изделие изготавливается на заказ с согласованием модели и мерок.",
+
+  home_btn_products: "Товары",
+  home_btn_contact: "Контакты",
+
+  home_shuba_section_aria: "Раздел шуб",
+  home_shuba_text:
+    "Классические и современные модели шуб. Индивидуальный подход к материалам, фасону, размерам и финальному образу.",
+
+  home_nimcha_section_aria: "Раздел жилетов",
+  home_nimcha_text:
+    "Лёгкие и удобные жилеты: подходят для повседневного стиля и торжественных случаев. Возможен выбор цвета и деталей под заказ.",
+
+  home_btn_view_products: "Смотреть товары",
+  home_btn_marketplaces: "Маркетплейсы",
+  home_btn_order_now: "Заказать",
+
+  // =====================
   // Drawer / Menu
   // =====================
   shubalar: "Шубы",
@@ -129,6 +158,16 @@ const translationsRu = {
 
   contact_mail_body:
     "Новый запрос (SOF KARAKUL)\n\nИмя: {{firstName}}\nФамилия: {{lastName}}\nEmail: {{email}}\n\nСообщение:\n{{message}}\n",
+
+  mp_btn_open: "Посмотреть товары",
+  mp_meta_local: "3 товара",
+
+  mpd_aria: "Товары SOF KARAKUL на маркетплейсе",
+  mpd_back: "Назад",
+  mpd_title: "Товары на {{name}}",
+  mpd_text:
+    "Ниже представлены выбранные товары на платформе {{name}}. Нажмите на карточку товара, чтобы перейти на официальную страницу.",
+  mpd_btn_external: "Открыть на сайте",
 };
 
 export default translationsRu;

@@ -5,6 +5,9 @@ import { FaInstagram, FaFacebookF, FaTelegramPlane } from "react-icons/fa";
 import "../../assets/styles/Navbar.css";
 import { useTranslation } from "react-i18next";
 
+import AOS from "aos";
+import "aos/dist/aos.css";
+
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [workOpen, setWorkOpen] = useState(false);
@@ -15,10 +18,7 @@ export default function Navbar() {
   const navClass = ({ isActive }) =>
     isActive ? "sofNav__link is-active" : "sofNav__link";
 
-  const leftOverlayItems = useMemo(
-    () => ["Shubalar", "Nimchalar"],
-    []
-  );
+  const leftOverlayItems = useMemo(() => ["Shubalar", "Nimchalar"], []);
 
   // Menu ochilganda scroll lock + route o‘zgarsa yopish
   useEffect(() => {
@@ -42,6 +42,14 @@ export default function Navbar() {
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
+  useEffect(() => {
+    AOS.init({
+      duration: 500,
+      easing: "ease-out-cubic",
+      once: true,
+      offset: 20,
+    });
+  }, []);
   // Left panel uchun placeholder bg (keyin o‘zingiz almashtirasiz)
   const drawerBg =
     "https://images.unsplash.com/photo-1520975682031-a16bf99c3b6e?auto=format&fit=crop&w=2200&q=80";
@@ -54,6 +62,8 @@ export default function Navbar() {
             to="/"
             className="sofNav__brand"
             aria-label="SOF KARAKUL home"
+            data-aos="fade-right"
+            data-aos-delay="500"
           >
             SOF KARAKUL
           </NavLink>
@@ -65,6 +75,8 @@ export default function Navbar() {
               className="sofNav__lang"
               onChange={(e) => i18n.changeLanguage(e.target.value)}
               defaultValue="uz"
+              data-aos="fade-left"
+              data-aos-delay="500"
             >
               <option value="uz">🇺🇿 O'zbek</option>
               <option value="ru">🇷🇺 Русский</option>
@@ -77,6 +89,8 @@ export default function Navbar() {
               className="sofNav__iconBtn"
               onClick={() => setOpen(true)}
               aria-label="Open menu"
+              data-aos="fade-left"
+              data-aos-delay="900"
             >
               <FiMenu />
             </button>

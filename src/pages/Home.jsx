@@ -1,187 +1,168 @@
-import { useMemo, useState } from "react";
+import { useEffect } from "react";
+import { NavLink } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import "../assets/styles/Products.css";
+import "../assets/styles/Home.css";
 
-import shuba from "../assets/images/qora.png";
-import norka from "../assets/images/norka.png";
-import grey from "../assets/images/grey.png";
-import brown from "../assets/images/brown.png";
-import grey1 from "../assets/images/grey1.png";
-import orange from "../assets/images/orange.png";
+import all from "../assets/images/shuba-nimcha.png";
+import shuba from "../assets/images/shubalar.png";
+import nimcha from "../assets/images/nimchalar.png";
 
-// Local (same-origin) rasm bo'lsa: canvas orqali average color ishlaydi.
-// Cross-origin rasm bo'lsa: fallback rang ishlatiladi.
-function getAverageColorFromImage(imgEl, sample = 28) {
-  const canvas = document.createElement("canvas");
-  const ctx = canvas.getContext("2d", { willReadFrequently: true });
-  if (!ctx) return null;
+import AOS from "aos";
+import "aos/dist/aos.css";
 
-  canvas.width = sample;
-  canvas.height = sample;
-
-  try {
-    ctx.drawImage(imgEl, 0, 0, sample, sample);
-    const { data } = ctx.getImageData(0, 0, sample, sample);
-
-    let r = 0, g = 0, b = 0, count = 0;
-
-    for (let i = 0; i < data.length; i += 4) {
-      const alpha = data[i + 3];
-      if (alpha < 40) continue;
-      r += data[i];
-      g += data[i + 1];
-      b += data[i + 2];
-      count++;
-    }
-    if (!count) return null;
-
-    r = Math.round(r / count);
-    g = Math.round(g / count);
-    b = Math.round(b / count);
-
-    // Overlay ko‘rinishi yumshoq bo‘lsin (premium)
-    const soften = (x) => Math.round((x + 255) / 2);
-    const rr = soften(r), gg = soften(g), bb = soften(b);
-
-    const overlayStrong = `rgba(${rr}, ${gg}, ${bb}, 0.58)`;
-    const overlaySoft = `rgba(${rr}, ${gg}, ${bb}, 0.18)`;
-
-    // Text kontrast (luminance)
-    const lum = (0.2126 * rr + 0.7152 * gg + 0.0722 * bb) / 255;
-    const fg = lum < 0.62 ? "rgba(255,255,255,0.92)" : "rgba(22,18,16,0.92)";
-    const fgMuted =
-      lum < 0.62 ? "rgba(255,255,255,0.72)" : "rgba(22,18,16,0.62)";
-
-    return { overlayStrong, overlaySoft, fg, fgMuted };
-  } catch {
-    return null;
-  }
-}
-
-function ProductCard({ item, name, price }) {
-  const [theme, setTheme] = useState({
-    overlayStrong: item.overlayStrong,
-    overlaySoft: item.overlaySoft,
-    fg: "rgba(255,255,255,0.92)",
-    fgMuted: "rgba(255,255,255,0.72)",
-  });
-
-  const onImgLoad = (e) => {
-    const img = e.currentTarget;
-    const avg = getAverageColorFromImage(img);
-    if (avg) setTheme(avg);
-  };
-
-  return (
-    <article
-      className={`sofProductCard ${item.slot}`}
-      style={{
-        "--ov-strong": theme.overlayStrong,
-        "--ov-soft": theme.overlaySoft,
-        "--fg": theme.fg,
-        "--fg-muted": theme.fgMuted,
-      }}
-      tabIndex={0}
-      aria-label={`${name}, ${price}`}
-    >
-      <img
-        className="sofProductCard__img"
-        src={item.image}
-        alt={name}
-        loading="lazy"
-        onLoad={onImgLoad}
-      />
-
-      {/* Hover overlay */}
-      <div className="sofProductCard__overlay" aria-hidden="true">
-        <div className="sofProductCard__plus">+</div>
-
-        <div className="sofProductCard__meta">
-          <div className="sofProductCard__name">{name}</div>
-          <div className="sofProductCard__price">{price}</div>
-        </div>
-      </div>
-    </article>
-  );
-}
-
-export default function Products() {
+export default function Home() {
   const { t } = useTranslation();
 
-  const items = useMemo(() => {
-    return [
-      {
-        id: 1,
-        slot: "slot-a",
-        nameKey: "product_karakul_shuba",
-        priceValue: "500$",
-        image: shuba,
-        overlayStrong: "rgba(202,160,123,0.58)",
-        overlaySoft: "rgba(202,160,123,0.18)",
-      },
-      {
-        id: 2,
-        slot: "slot-b",
-        nameKey: "product_karakul_pesets",
-        priceValue: "300$",
-        image: norka,
-        overlayStrong: "rgba(167,129,98,0.58)",
-        overlaySoft: "rgba(167,129,98,0.18)",
-      },
-      {
-        id: 3,
-        slot: "slot-c",
-        nameKey: "product_telpak",
-        priceValue: "400$",
-        image: grey,
-        overlayStrong: "rgba(181,139,107,0.58)",
-        overlaySoft: "rgba(181,139,107,0.18)",
-      },
-      {
-        id: 4,
-        slot: "slot-d",
-        nameKey: "product_karakul_nimcha",
-        priceValue: "400$",
-        image: brown,
-        overlayStrong: "rgba(127,106,93,0.58)",
-        overlaySoft: "rgba(127,106,93,0.18)",
-      },
-      {
-        id: 5,
-        slot: "slot-e",
-        nameKey: "product_atlas_yaktak",
-        priceValue: "200 000 so‘m",
-        image: grey1,
-        overlayStrong: "rgba(199,179,157,0.58)",
-        overlaySoft: "rgba(199,179,157,0.18)",
-      },
-      {
-        id: 6,
-        slot: "slot-f",
-        nameKey: "product_anor_gulli_chopon",
-        priceValue: "300 000 so‘m",
-        image: orange,
-        overlayStrong: "rgba(161,138,122,0.58)",
-        overlaySoft: "rgba(161,138,122,0.18)",
-      },
-    ];
+  useEffect(() => {
+    const reduceMotion = window.matchMedia?.(
+      "(prefers-reduced-motion: reduce)"
+    )?.matches;
+    const isSmall = window.matchMedia?.("(max-width: 820px)")?.matches;
+
+    // Mobile/reduce motion bo'lsa: parallaxni o'chiramiz (UX + performance)
+    if (reduceMotion || isSmall) return;
+
+    const sections = Array.from(document.querySelectorAll(".sofParallax"));
+    if (!sections.length) return;
+
+    let raf = 0;
+
+    const update = () => {
+      raf = 0;
+      for (const el of sections) {
+        const rect = el.getBoundingClientRect();
+        const speed = Number(el.dataset.speed || 0.25);
+        const offset = Math.round(-rect.top * speed);
+        el.style.setProperty("--parallax", `${offset}px`);
+      }
+    };
+
+    const onScroll = () => {
+      if (raf) return;
+      raf = window.requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+
+    return () => {
+      if (raf) window.cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
   }, []);
 
-  return (
-    <main className="sofProducts" aria-label="SOF KARAKUL products">
-      <section className="sofProducts__wrap">
-        <div className="sofProducts__container">
-          <div className="sofProducts__head">
-            <h1 className="sofProducts__title">{t("products_title")}</h1>
-            <p className="sofProducts__sub">{t("products_sub")}</p>
-          </div>
+  useEffect(() => {
+    AOS.init({
+      duration: 500,
+      easing: "ease-out-cubic",
+      once: true,
+      offset: 20,
+    });
+  }, []);
 
-          <div className="sofProducts__grid">
-            {items.map((it) => {
-              const name = t(it.nameKey);
-              const price = `${t("price_label")} ${it.priceValue}`;
-              return <ProductCard key={it.id} item={it} name={name} price={price} />;
-            })}
+  const bgAll = all;
+  const bgShuba = shuba;
+  const bgNimcha = nimcha;
+
+  return (
+    <main className="sofHome" aria-label={t("home_aria")}>
+      {/* 1) GENERAL */}
+      <section
+        className="sofParallax sofParallax--all"
+        data-speed="0.22"
+        style={{ "--bg": `url(${bgAll})` }}
+        aria-label={t("home_all_section_aria")}
+      >
+        <div className="sofParallax__veil" />
+
+        <div className="sofParallax__container">
+          <div className="sofParallax__content">
+            <p className="sofParallax__tag" data-aos="fade-right" data-aos-delay="300">{t("home_tag_brand")}</p>
+
+            <h1 className="sofParallax__big" data-aos="fade-right" data-aos-delay="400">
+              {t("home_all_title_left")}{" "}
+              <span className="sofParallax__amp">&</span>{" "}
+              {t("home_all_title_right")}
+            </h1>
+
+            <p className="sofParallax__text" data-aos="fade-right" data-aos-delay="500">{t("home_all_text")}</p>
+
+            <div className="sofParallax__actions">
+              <NavLink className="sofBtn sofBtn--primary" to="/products" data-aos="fade-right" data-aos-delay="700">
+                {t("home_btn_products")}
+              </NavLink>
+              <NavLink className="sofBtn sofBtn--ghost" to="/contact" data-aos="fade-right" data-aos-delay="600">
+                {t("home_btn_contact")}
+              </NavLink>
+            </div>
+          </div>
+        </div>
+
+        <div className="sofParallax__scrollHint" aria-hidden="true">
+          <span />
+        </div>
+      </section>
+
+      {/* 2) SHUBALAR */}
+      <section
+        className="sofParallax sofParallax--shuba"
+        data-speed="0.28"
+        style={{ "--bg": `url(${bgShuba})` }}
+        aria-label={t("home_shuba_section_aria")}
+      >
+        <div className="sofParallax__veil" />
+
+        <div className="sofParallax__container">
+          <div className="sofParallax__content" data-aos="fade-right" data-aos-delay="300">
+            <p className="sofParallax__tag">{t("home_tag_collection")}</p>
+
+            <h2 className="sofParallax__big sofParallax__big--thin" data-aos="fade-right" data-aos-delay="400">
+              {t("shubalar")}
+            </h2>
+
+            <p className="sofParallax__text" data-aos="fade-right" data-aos-delay="500">{t("home_shuba_text")}</p>
+
+            <div className="sofParallax__actions">
+              <NavLink className="sofBtn sofBtn--primary" to="/products" data-aos="fade-right" data-aos-delay="700">
+                {t("home_btn_view_products")}
+              </NavLink>
+              <NavLink className="sofBtn sofBtn--ghost" to="/marketplaces" data-aos="fade-right" data-aos-delay="600">
+                {t("home_btn_marketplaces")}
+              </NavLink>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 3) NIMCHALAR */}
+      <section
+        className="sofParallax sofParallax--nimcha"
+        data-speed="0.30"
+        style={{ "--bg": `url(${bgNimcha})` }}
+        aria-label={t("home_nimcha_section_aria")}
+      >
+        <div className="sofParallax__veil" />
+
+        <div className="sofParallax__container">
+          <div className="sofParallax__content">
+            <p className="sofParallax__tag" data-aos="fade-right" data-aos-delay="300">{t("home_tag_collection")}</p>
+
+            <h2 className="sofParallax__big sofParallax__big--thin" data-aos="fade-right" data-aos-delay="300">
+              {t("nimchalar")}
+            </h2>
+
+            <p className="sofParallax__text" data-aos="fade-right" data-aos-delay="500">{t("home_nimcha_text")}</p>
+
+            <div className="sofParallax__actions">
+              <NavLink className="sofBtn sofBtn--primary" to="/products" data-aos="fade-right" data-aos-delay="700">
+                {t("home_btn_view_products")}
+              </NavLink>
+              <NavLink className="sofBtn sofBtn--ghost" to="/contact" data-aos="fade-right" data-aos-delay="600">
+                {t("home_btn_order_now")}
+              </NavLink>
+            </div>
           </div>
         </div>
       </section>
