@@ -11,7 +11,7 @@ import "aos/dist/aos.css";
 import shuba from "../assets/images/qora.png";
 import norka from "../assets/images/norka.png";
 import brown from "../assets/images/brown.png";
-
+import grey from "../assets/images/grey.png"
 const MARKETPLACES_META = {
   wb: {
     id: "wb",
@@ -24,19 +24,19 @@ const MARKETPLACES_META = {
         id: 1,
         nameKey: "product_karakul_nimcha",
         image: brown,
-        href: "#", // ✅ WB link 1 (real link qo‘ying)
+        href: "https://www.wildberries.ru/catalog/725229193/detail.aspx?targetUrl=GP", // ✅ WB link 1 (real link qo‘ying)
       },
       {
         id: 2,
         nameKey: "product_karakul_shuba",
         image: shuba,
-        href: "#", // ✅ WB link 2
+        href: "https://www.wildberries.ru/catalog/726593671/detail.aspx?targetUrl=GP", // ✅ WB link 2
       },
       {
         id: 3,
         nameKey: "product_karakul_pesets",
-        image: norka,
-        href: "https://www.wildberries.ru/catalog/725229193/detail.aspx?targetUrl=GP", // ✅ WB real link (siz bergan)
+        image: grey,
+        href: "https://www.wildberries.ru/catalog/742757532/detail.aspx?targetUrl=GP", // ✅ WB real link (siz bergan)
       },
     ],
   },
@@ -208,12 +208,12 @@ export default function MarketplaceDetails({ presetId }) {
                     <div className="sofMpD__name" >{t(p.nameKey)}</div>
 
                     <div className="sofMpD__btn">
-                      {disabled ? t("mpd_btn_soon") : t("mpd_btn_external")}{" "}
+                      {t("mpd_btn_external")}{" "}
                       {!disabled ? <FaExternalLinkAlt /> : null}
                     </div>
 
                     <div className="sofMpD__hint">
-                      {disabled ? t("mpd_hint_soon") : t("mp_meta_newtab")}
+                      {t("mp_meta_newtab")}
                     </div>
                   </div>
                 </a>

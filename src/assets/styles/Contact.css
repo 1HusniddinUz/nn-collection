@@ -42,19 +42,19 @@
   line-height: 1.08;
   font-weight: 300;
   letter-spacing: 0.2px;
-  color: #5a554f;
+  color: #302d29;
 }
 
 .sofContact__heroText {
   margin: 0;
   font-size: 14px;
   line-height: 1.8;
-  color: var(--sof-muted);
+  color: #302d29;
   max-width: 520px;
 }
 
 .sofContact__body {
-  background: var(--sof-sand);
+  background: #dbcbb9;
   padding: clamp(56px, 8vw, 110px) 0;
 }
 
@@ -73,7 +73,7 @@
   font-size: clamp(30px, 4vw, 58px);
   line-height: 1.08;
   font-weight: 300;
-  color: #5a554f;
+  color: #302d29;
   margin: 0 0 14px;
 }
 
@@ -81,7 +81,7 @@
   margin: 0;
   font-size: 14px;
   line-height: 1.8;
-  color: var(--sof-muted);
+  color: #302d29;
   max-width: 520px;
 }
 
@@ -104,18 +104,20 @@
 
 .sofContact__label {
   font-size: 13px;
-  color: var(--sof-ink);
+  color: black;
+  font-weight: 500;
 }
 
 .sofContact__input,
 .sofContact__textarea {
   width: 100%;
-  border: 1px solid var(--sof-line);
+  border: 1px solid #a79c91;
   border-radius: 4px;
   background: rgba(255, 255, 255, 0.12);
   padding: 11px 12px;
   font-size: 14px;
   outline: none;
+  font-weight: 500;
   color: var(--sof-ink);
 }
 

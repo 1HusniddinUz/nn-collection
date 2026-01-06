@@ -135,29 +135,14 @@ export default function Navbar() {
                 {t(`home`)}
               </NavLink>
 
-              {/* WORK +  (Products + Marketplaces) */}
-              <button
-                type="button"
-                className={`sofNav__link sofNav__linkBtn ${
-                  workOpen ? "is-active" : ""
-                }`}
-                onClick={() => setWorkOpen((p) => !p)}
-                aria-expanded={workOpen}
-              >
-                {t(`catalog`)}{" "}
-                <span className="sofNav__plus">
-                  {workOpen ? <FiMinus /> : <FiPlus />}
-                </span>
-              </button>
+              
 
-              <div className={`sofDrawer__sub ${workOpen ? "is-open" : ""}`}>
-                <NavLink to="/products" className="sofDrawer__subLink">
+                <NavLink to="/products" className={navClass}>
                   {t(`products`)}
                 </NavLink>
-                <NavLink to="/marketplaces" className="sofDrawer__subLink">
+                <NavLink to="/marketplaces" className={navClass}>
                   {t(`marketplaces`)}
                 </NavLink>
-              </div>
 
               <NavLink to="/about" className={navClass}>
                 {t(`about`)}
