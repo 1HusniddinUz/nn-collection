@@ -47,11 +47,11 @@ const Copyright = () => {
           <div className="sofFooter__copy">
             <a
               className="sofFooter__copyLink"
-              href="https://t.me/buxoro_tadbirkorlar_klubi"
+              href="https://t.me/xusni_axi"
               target="_blank"
               rel="noopener noreferrer"
             >
-              © 2025 Buxoro tadbirkorlar biznes klubi
+              Designed by KHALIMOV
             </a>
             <span className="sofFooter__copyText">Biznesingizni biz bilan barpo eting</span>
           </div>

@@ -1,4 +1,5 @@
 import "./App.css";
+import { useState } from "react";
 import { Routes, Route } from "react-router-dom";
 import Header from "../components/layout/Header";
 
@@ -20,8 +21,9 @@ import translationsRu from "../locales/translationsRu.js";
 import translationsFr from "../locales/translationsFr.js";
 import translationsTr from "../locales/translationsTr.js";
 import MarketplaceDetails from "../pages/MarketplaceDetails.jsx";
+import Loader from "../components/ui/Loader.jsx";
 function App() {
-    i18n.use(initReactI18next).init({
+  i18n.use(initReactI18next).init({
     resources: {
       uz: { translation: translationsUz },
       tr: { translation: translationsTr },
@@ -32,9 +34,19 @@ function App() {
     lng: "uz",
     fallbackLng: "uz",
   });
+
+  const [loading, setLoading] = useState(() => {
+    return sessionStorage.getItem("sof_intro_seen") !== "1";
+  });
+
+  const handleDone = () => {
+    sessionStorage.setItem("sof_intro_seen", "1");
+    setLoading(false);
+  };
   return (
     <>
       <Header />
+      {loading && <Loader onDone={handleDone} minDuration={1100} />}
 
       <Routes>
         <Route path="/" element={<Home />} />
