@@ -8,10 +8,10 @@ import AOS from "aos";
 import "aos/dist/aos.css";
 
 // Default rasmlar (keyin o‘zingiz almashtirasiz)
-import shuba from "../assets/images/qora.png";
-import norka from "../assets/images/norka.png";
-import brown from "../assets/images/brown.png";
-import grey from "../assets/images/grey.png"
+import img1 from "../assets/images/1.jpg";
+import img2 from "../assets/images/2.jpg";
+import img3 from "../assets/images/3.jpg";
+import img4 from "../assets/images/4.jpg"
 const MARKETPLACES_META = {
   wb: {
     id: "wb",
@@ -23,20 +23,26 @@ const MARKETPLACES_META = {
       {
         id: 1,
         nameKey: "product_karakul_nimcha",
-        image: brown,
-        href: "https://www.wildberries.ru/catalog/725229193/detail.aspx?targetUrl=GP", // ✅ WB link 1 (real link qo‘ying)
+        image: img1,
+        href: "https://www.wildberries.ru/catalog/843585456/detail.aspx?targetUrl=GP", // ✅ WB link 1 (real link qo‘ying)
       },
       {
         id: 2,
         nameKey: "product_karakul_shuba",
-        image: shuba,
-        href: "https://www.wildberries.ru/catalog/726593671/detail.aspx?targetUrl=GP", // ✅ WB link 2
+        image: img2,
+        href: "https://www.wildberries.ru/catalog/843587388/detail.aspx?targetUrl=GP", // ✅ WB link 2
       },
       {
         id: 3,
         nameKey: "product_karakul_pesets",
-        image: grey,
-        href: "https://www.wildberries.ru/catalog/742757532/detail.aspx?targetUrl=GP", // ✅ WB real link (siz bergan)
+        image: img3,
+        href: "https://www.wildberries.ru/catalog/843588673/detail.aspx?targetUrl=GP", // ✅ WB real link (siz bergan)
+      },
+      {
+        id: 4,
+        nameKey: "product_karakul_pesets",
+        image: img4,
+        href: "https://www.wildberries.ru/catalog/843590426/detail.aspx?targetUrl=GP", // ✅ WB real link (siz bergan)
       },
     ],
   },
@@ -51,20 +57,26 @@ const MARKETPLACES_META = {
       {
         id: 1,
         nameKey: "product_karakul_nimcha",
-        image: brown,
-        href: "https://uz.ozon.com/product/zhilet-mehovoy-1-3322622859/", // ✅ OZON link 1
+        image: img1,
+        href: "https://uz.ozon.com/product/zhilet-uteplennyy-1-3548724177/?oos_search=false", // ✅ OZON link 1
       },
       {
         id: 2,
         nameKey: "product_karakul_shuba",
-        image: shuba,
-        href: "https://uz.ozon.com/product/shuba-naturalnaya-1-3280944215/", // ✅ OZON real link (siz bergan)
+        image: img2,
+        href: "https://uz.ozon.com/product/zhilet-uteplennyy-1-3548735186/?oos_search=false", // ✅ OZON real link (siz bergan)
       },
       {
         id: 3,
         nameKey: "product_karakul_pesets",
-        image: norka,
-        href: "https://uzum.uz/uz/product/qorakol-shuba-ayollar-2258899", // ✅ OZON link 3
+        image: img3,
+        href: "https://uz.ozon.com/product/zhilet-uteplennyy-1-3548738278/?oos_search=false", // ✅ OZON link 3
+      },
+      {
+        id: 4,
+        nameKey: "product_karakul_pesets",
+        image: img4,
+        href: "https://uz.ozon.com/product/palto-1-3548750261/?oos_search=false", // ✅ OZON link 4
       },
     ],
   },
@@ -79,20 +91,26 @@ const MARKETPLACES_META = {
       {
         id: 1,
         nameKey: "product_karakul_nimcha",
-        image: brown,
-        href: "https://market.yandex.uz/card/zhaket-zhilet-iz-karakulya-zhenskiy-100-naturalnyy-razmer-5860/4915569083?do-waremd5=NSbfg3Von6jatDRSYO90Wg&businessId=216503443&ogV=-10", // ✅ YM link 1
+        image: img1,
+        href: "https://market.yandex.uz/card/elegantnyye-zhenskiye-modeli-iz-naturalnogo-karakulya--eto-sochetaniye-premialnogo-kachestva/5189154706?businessId=216503443&showOriginalKmEmptyOffer=1&ogV=-12", // ✅ YM link 1
       },
       {
         id: 2,
         nameKey: "product_karakul_shuba",
-        image: shuba,
-        href: "https://market.yandex.uz/card/shuba-iz-karakulya-s-vorotnikom-i-rukavami-iz-mekha-pestsa-zhenskaya-chernaya-razmer-48/4955540180?do-waremd5=sH23M1-JIz9JH5-POnheIw&businessId=216503443&ogV=-10", // ✅ YM real link (siz bergan)
+        image:  img2,
+        href: "https://market.yandex.uz/card/slug/5189153822?businessId=216503443&showOriginalKmEmptyOffer=1&_redirectCount=1", // ✅ YM real link (siz bergan)
       },
       {
         id: 3,
         nameKey: "product_karakul_pesets",
-        image: norka,
-        href: "https://market.yandex.uz/card/karakulevaya-zhenskaya-shuba-vorotnik-i-rukava-iz-pestsa-r46-sofkarakuluz/4963576486?do-waremd5=GujWsFhhli4F6TqqO61Jmg&businessId=216503443&ogV=-10", // ✅ YM link 3
+        image: img3,
+        href: "https://market.yandex.uz/card/elegantnyye-zhenskiye-modeli-iz-naturalnogo-karakulya--eto-sochetaniye-premialnogo-kachestva/5189141341?businessId=216503443&showOriginalKmEmptyOffer=1&ogV=-12", // ✅ YM link 3
+      },
+      {
+        id: 4,
+        nameKey: "product_karakul_pesets",
+        image: img4,
+        href: "https://market.yandex.uz/card/elegantnyye-zhenskiye-modeli-iz-naturalnogo-karakulya--eto-sochetaniye-premialnogo-kachestva/5189172502?businessId=216503443&showOriginalKmEmptyOffer=1&ogV=-12", // ✅ YM link 3
       },
     ],
   },
@@ -107,19 +125,19 @@ const MARKETPLACES_META = {
       {
         id: 1,
         nameKey: "product_karakul_nimcha",
-        image: brown,
+        image: img1,
         href: "https://uzum.uz/uz/product/qorakol-moynali-jaket-2251618", // ✅ UZUM link 1
       },
       {
         id: 2,
         nameKey: "product_karakul_shuba",
-        image: shuba,
+        image: img2,
         href: "https://uzum.uz/uz/product/qorakol-shuba-pesets-2232546", // ✅ UZUM real link (siz bergan)
       },
       {
         id: 3,
         nameKey: "product_karakul_pesets",
-        image: norka,
+        image: img3,
         href: "https://uzum.uz/uz/product/qorakol-shuba-ayollar-2258899", // ✅ UZUM link 3
       },
     ],
@@ -205,7 +223,7 @@ export default function MarketplaceDetails({ presetId }) {
                   <div className="sofMpD__overlay" aria-hidden="true" />
 
                   <div className="sofMpD__meta" >
-                    <div className="sofMpD__name" >{t(p.nameKey)}</div>
+                    {/* <div className="sofMpD__name" >{t(p.nameKey)}</div> */}
 
                     <div className="sofMpD__btn">
                       {t("mpd_btn_external")}{" "}

@@ -11,11 +11,11 @@ const translationsEn = {
   contact: "Contact",
 
   // =====================
-  // Home page (SOF KARAKUL)
+  // Home page (NAZ NURA)
   // =====================
-  home_aria: "SOF KARAKUL home page",
+  home_aria: "NAZ NURA home page",
 
-  home_tag_brand: "SOF KARAKUL",
+  home_tag_brand: "NAZ NURA",
   home_tag_collection: "Collection",
 
   home_all_section_aria: "Main collection — coats & vests",
@@ -77,12 +77,12 @@ const translationsEn = {
   // =====================
   // About page
   // =====================
-  about_aria: "SOF KARAKUL about page",
-  about_img_alt: "SOF KARAKUL — atelier atmosphere",
+  about_aria: "NAZ NURA about page",
+  about_img_alt: "NAZ NURA — atelier atmosphere",
   about_eyebrow: "About",
   about_title: "About the Artisan",
 
-  about_name_bold: "Yodgarova Nigora Shaydullayevna",
+  about_name_bold: "Nazarova Nazira",
   about_p1:
     "— an artisan who has been working in tailoring since 1995. She specializes in making Karakul headwear as well as various types of clothing.",
   about_p2:
@@ -97,10 +97,10 @@ const translationsEn = {
   // =====================
   // Marketplaces page
   // =====================
-  mp_aria: "SOF KARAKUL marketplaces page",
+  mp_aria: "NAZ NURA marketplaces page",
   mp_title: "Marketplaces",
   mp_hero_text:
-    "You can also find SOF KARAKUL products on the marketplaces below. Use the “View product” button to open the product page for each platform.",
+    "You can also find NAZ NURA products on the marketplaces below. Use the “View product” button to open the product page for each platform.",
   mp_btn_view: "View product",
   mp_meta_newtab: "Link opens in a new tab",
 
@@ -115,7 +115,7 @@ const translationsEn = {
   // =====================
   // Contact page
   // =====================
-  contact_aria: "SOF KARAKUL contact page",
+  contact_aria: "NAZ NURA contact page",
 
   contact_hero_title: "We are open for orders.",
   contact_hero_text:
@@ -153,15 +153,15 @@ const translationsEn = {
   // Mail templates
   // =====================
   contact_mail_subject:
-    "SOF KARAKUL — contact request ({{firstName}} {{lastName}})",
+    "NAZ NURA — contact request ({{firstName}} {{lastName}})",
 
   contact_mail_body:
-    "New request (SOF KARAKUL)\n\nFirst name: {{firstName}}\nLast name: {{lastName}}\nEmail: {{email}}\n\nMessage:\n{{message}}\n",
+    "New request (NAZ NURA)\n\nFirst name: {{firstName}}\nLast name: {{lastName}}\nEmail: {{email}}\n\nMessage:\n{{message}}\n",
 
   mp_btn_open: "View products",
   mp_meta_local: "3 products",
 
-  mpd_aria: "SOF KARAKUL marketplace products",
+  mpd_aria: "NAZ NURA marketplace products",
   mpd_back: "Back",
   mpd_title: "{{name}} products",
   mpd_text:

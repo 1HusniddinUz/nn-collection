@@ -11,11 +11,11 @@ const translationsUz = {
   contact: "Kontaktlar",
 
   // =====================
-  // Home page (SOF KARAKUL)
+  // Home page (NAZ NURA)
   // =====================
-  home_aria: "SOF KARAKUL bosh sahifa",
+  home_aria: "NAZ NURA bosh sahifa",
 
-  home_tag_brand: "SOF KARAKUL",
+  home_tag_brand: "NAZ NURA",
   home_tag_collection: "Kolleksiya",
 
   home_all_section_aria: "Umumiy kolleksiya — shuba va nimcha",
@@ -85,21 +85,21 @@ const translationsUz = {
   // =====================
   // About page
   // =====================
-  about_aria: "SOF KARAKUL haqida sahifa",
-  about_img_alt: "SOF KARAKUL — tikuvchilik ustaxonasi muhiti",
+  about_aria: "NAZ NURA haqida sahifa",
+  about_img_alt: "NAZ NURA — tikuvchilik ustaxonasi muhiti",
   about_eyebrow: "About",
   about_title: "Hunarmand haqida",
 
-  about_name_bold: "Yodgarova Nigora Shaydullayevna",
+  about_name_bold: "Nazarova Nazira",
   about_p1:
-    "— 1995-yildan buyon tikuvchilik yo‘nalishida faoliyat yuritib kelayotgan hunarmand. U qorako‘l terisidan bosh kiyimlar, shuningdek turli xil kiyimlarni tikishga ixtisoslashgan.",
+    "— ancha yillarda buyon tikuvchilik yo‘nalishida faoliyat yuritib kelayotgan hunarmand. U qorako‘l terisidan bosh kiyimlar, shuningdek turli xil kiyimlarni tikishga ixtisoslashgan.",
 
   about_p2:
     "Faoliyat jarayonida buyurtmachining ehtiyoj va istaklariga mas’uliyat bilan yondashish, material sifati hamda tikuv aniqligiga ustuvor e’tibor berish tamoyillari asosiy o‘rinda turadi. Har bir buyurtma bo‘yicha model, o‘lcham va dizayn tafsilotlari kelishilgan holda ishlab chiqiladi.",
 
   about_address_label: "Manzil:",
   about_address_value:
-    "Buxoro viloyati, Buxoro shahri, Imom Buxoriy MFY, M. Usmon ko‘chasi, 19-uy",
+    "M.Tarobir BUXORO O`ZBAKON 40 UY",
 
   about_p3:
     "Buyurtma va hamkorlik masalalari bo‘yicha bog‘lanish uchun kontakt sahifasiga o‘ting.",
@@ -109,7 +109,7 @@ const translationsUz = {
   // =====================
   // Marketplaces page
   // =====================
-  mp_aria: "SOF KARAKUL marketpleyslar sahifasi",
+  mp_aria: "NAZ NURA marketpleyslar sahifasi",
   mp_title: "Marketpleyslar",
   mp_hero_text:
     "mahsulotlarini quyidagi marketpleyslarda ham topishingiz mumkin. Har bir platforma bo‘yicha mahsulot sahifasiga bevosita o‘tish uchun “Mahsulotni ko‘rish” tugmasidan foydalaning.",
@@ -128,7 +128,7 @@ const translationsUz = {
   // =====================
   // Contact page
   // =====================
-  contact_aria: "SOF KARAKUL kontakt sahifasi",
+  contact_aria: "NAZ NURA kontakt sahifasi",
 
   contact_hero_title: "Buyurtmalar uchun ochiqmiz.",
   contact_hero_text:
@@ -166,15 +166,15 @@ const translationsUz = {
   // Mail templates
   // =====================
   contact_mail_subject:
-    "SOF KARAKUL — Contact so‘rovi ({{firstName}} {{lastName}})",
+    "NAZ NURA — Contact so‘rovi ({{firstName}} {{lastName}})",
 
   contact_mail_body:
-    "Yangi so‘rov (SOF KARAKUL)\n\nIsm: {{firstName}}\nFamiliya: {{lastName}}\nEmail: {{email}}\n\nXabar:\n{{message}}\n",
+    "Yangi so‘rov (NAZ NURA)\n\nIsm: {{firstName}}\nFamiliya: {{lastName}}\nEmail: {{email}}\n\nXabar:\n{{message}}\n",
 
   mp_btn_open: "Mahsulotlarni ko‘rish",
   mp_meta_local: "3 ta mahsulot",
 
-  mpd_aria: "SOF KARAKUL marketpleys mahsulotlari",
+  mpd_aria: "NAZ NURA marketpleys mahsulotlari",
   mpd_back: "Orqaga",
   mpd_title: "{{name}} mahsulotlari",
   mpd_text:

@@ -3,9 +3,9 @@ import { NavLink } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import "../assets/styles/Home.css";
 
-import all from "../assets/images/shuba-nimcha.png";
-import shuba from "../assets/images/shubalar.png";
-import nimcha from "../assets/images/nimchalar.png";
+import all from "../assets/images/3.jpg";
+import shuba from "../assets/images/1.jpg";
+import nimcha from "../assets/images/2.jpg";
 
 import AOS from "aos";
 import "aos/dist/aos.css";

@@ -11,11 +11,11 @@ const translationsFr = {
   contact: "Contact",
 
   // =====================
-  // Page d’accueil (SOF KARAKUL)
+  // Page d’accueil (NAZ NURA)
   // =====================
-  home_aria: "Page d’accueil SOF KARAKUL",
+  home_aria: "Page d’accueil NAZ NURA",
 
-  home_tag_brand: "SOF KARAKUL",
+  home_tag_brand: "NAZ NURA",
   home_tag_collection: "Collection",
 
   home_all_section_aria: "Collection principale — manteaux & gilets",
@@ -77,12 +77,12 @@ const translationsFr = {
   // =====================
   // About page
   // =====================
-  about_aria: "Page À propos de SOF KARAKUL",
-  about_img_alt: "SOF KARAKUL — ambiance de l’atelier de couture",
+  about_aria: "Page À propos de NAZ NURA",
+  about_img_alt: "NAZ NURA — ambiance de l’atelier de couture",
   about_eyebrow: "À propos",
   about_title: "À propos de l’artisane",
 
-  about_name_bold: "Yodgarova Nigora Shaydullayevna",
+  about_name_bold: "Nazarova Nazira",
   about_p1:
     "— artisane active dans la couture depuis 1995. Elle est spécialisée dans la confection de couvre-chefs en karakul ainsi que de différents types de vêtements.",
   about_p2:
@@ -97,10 +97,10 @@ const translationsFr = {
   // =====================
   // Marketplaces page
   // =====================
-  mp_aria: "Page marketplaces SOF KARAKUL",
+  mp_aria: "Page marketplaces NAZ NURA",
   mp_title: "Marketplaces",
   mp_hero_text:
-    "Vous pouvez également trouver les produits SOF KARAKUL sur les marketplaces ci-dessous. Utilisez le bouton « Voir le produit » pour ouvrir la page correspondante.",
+    "Vous pouvez également trouver les produits NAZ NURA sur les marketplaces ci-dessous. Utilisez le bouton « Voir le produit » pour ouvrir la page correspondante.",
   mp_btn_view: "Voir le produit",
   mp_meta_newtab: "Le lien s’ouvre dans un nouvel onglet",
 
@@ -115,7 +115,7 @@ const translationsFr = {
   // =====================
   // Contact page
   // =====================
-  contact_aria: "Page contact SOF KARAKUL",
+  contact_aria: "Page contact NAZ NURA",
 
   contact_hero_title: "Nous acceptons les commandes.",
   contact_hero_text:
@@ -154,15 +154,15 @@ const translationsFr = {
   // Mail templates
   // =====================
   contact_mail_subject:
-    "SOF KARAKUL — demande de contact ({{firstName}} {{lastName}})",
+    "NAZ NURA — demande de contact ({{firstName}} {{lastName}})",
 
   contact_mail_body:
-    "Nouvelle demande (SOF KARAKUL)\n\nPrénom : {{firstName}}\nNom : {{lastName}}\nEmail : {{email}}\n\nMessage :\n{{message}}\n",
+    "Nouvelle demande (NAZ NURA)\n\nPrénom : {{firstName}}\nNom : {{lastName}}\nEmail : {{email}}\n\nMessage :\n{{message}}\n",
 
   mp_btn_open: "Voir les produits",
   mp_meta_local: "3 produits",
 
-  mpd_aria: "Produits SOF KARAKUL sur la marketplace",
+  mpd_aria: "Produits NAZ NURA sur la marketplace",
   mpd_back: "Retour",
   mpd_title: "Produits sur {{name}}",
   mpd_text:

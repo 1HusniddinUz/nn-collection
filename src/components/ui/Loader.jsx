@@ -33,13 +33,13 @@ export default function Loader({ onDone, minDuration = 1100 }) {
     <div className="sofLoader" role="status" aria-live="polite" aria-label="Loading">
       <div className="sofLoader__card">
         <div className="sofLoader__monogram" aria-hidden="true">
-          <span>S</span>
-          <span>K</span>
+          <span>N</span>
+          <span>N</span>
         </div>
 
         <div className="sofLoader__brand" aria-hidden="true">
-          <span className="sofLoader__brandTop">SOF</span>
-          <span className="sofLoader__brandBottom">KARAKUL</span>
+          <span className="sofLoader__brandTop">NAZ</span>
+          <span className="sofLoader__brandBottom">NURA</span>
         </div>
 
         <div className="sofLoader__thread" aria-hidden="true" />

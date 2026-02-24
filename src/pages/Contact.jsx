@@ -1,11 +1,22 @@
 import { useMemo, useState, useEffect } from "react";
-import { FaInstagram, FaFacebookF, FaTelegramPlane } from "react-icons/fa";
+import { FaInstagram, FaTelegramPlane } from "react-icons/fa";
 import { useTranslation } from "react-i18next";
 import "../assets/styles/Contact.css";
 
 import AOS from "aos";
 import "aos/dist/aos.css";
 
+// Yangi kontakt ma'lumotlari
+const BRAND_NAME = "NAZ NURA";
+const PHONE_NUMBER = "+998900804496";
+const PHONE_HREF = "tel:+998900804496";
+const TELEGRAM_URL = "https://t.me/+998900804496";
+const INSTAGRAM_URL = "https://instagram.com/naz_nura1";
+const MAP_URL =
+  "https://yandex.ru/navi?rtext=39.775982,64.444495~39.767553,64.431649&rtt=auto";
+const ADDRESS_TEXT = "M.Tarobir, BUXORO O`ZBAKON 40 UY";
+
+// Agar email ham o'zgarsa, shu yerda almashtiring:
 const TO_EMAIL = "nigoraadgarova872@gmail.com";
 
 const initialForm = {
@@ -77,6 +88,7 @@ export default function Contact() {
 
     setForm(initialForm);
   };
+
   useEffect(() => {
     AOS.init({
       duration: 500,
@@ -85,6 +97,7 @@ export default function Contact() {
       offset: 20,
     });
   }, []);
+
   return (
     <main className="sofContact" aria-label={t("contact_aria")}>
       {/* HERO */}
@@ -103,7 +116,7 @@ export default function Contact() {
             data-aos="fade-left"
             data-aos-delay="500"
           >
-            <strong>SOF KARAKUL</strong> — {t("contact_hero_text")}
+            <strong>{BRAND_NAME}</strong> — {t("contact_hero_text")}
           </p>
         </div>
       </section>
@@ -119,6 +132,7 @@ export default function Contact() {
             >
               {t("contact_title")}
             </h2>
+
             <p
               className="sofContact__subtitle"
               data-aos="fade-right"
@@ -127,43 +141,50 @@ export default function Contact() {
               {t("contact_subtitle")}
             </p>
 
+            {/* CONTACT INFO */}
+            <div data-aos="fade-right" data-aos-delay="950">
+              <p className="sofContact__socialHint" style={{ marginBottom: 8 }}>
+                <strong>Telefon:</strong>{" "}
+                <a href={PHONE_HREF} target="_self" rel="noreferrer">
+                  {PHONE_NUMBER}
+                </a>
+              </p>
+
+              <p className="sofContact__socialHint" style={{ marginBottom: 8 }}>
+                <strong>Manzil:</strong> {ADDRESS_TEXT}
+              </p>
+
+              <p className="sofContact__socialHint" style={{ marginBottom: 16 }}>
+                <a href={MAP_URL} target="_blank" rel="noreferrer">
+                  📍 Xaritada ko‘rish (Yandex Navigator)
+                </a>
+              </p>
+            </div>
+
             {/* SOCIALS */}
             <div className="sofContact__social">
               <a
                 className="sofContact__socialBtn"
-                href="https://www.facebook.com/share/1FMfEndrBk/"
+                href={INSTAGRAM_URL}
                 target="_blank"
                 rel="noreferrer"
-                aria-label="SOF KARAKUL Facebook"
-                title="Facebook"
-                data-aos="fade-right"
-                data-aos-delay="1000"
-              >
-                <FaFacebookF />
-              </a>
-
-              <a
-                className="sofContact__socialBtn"
-                href="https://www.instagram.com/nigorayadgarova99"
-                target="_blank"
-                rel="noreferrer"
-                aria-label="SOF KARAKUL Instagram"
+                aria-label={`${BRAND_NAME} Instagram`}
                 title="Instagram"
                 data-aos="fade-right"
-                data-aos-delay="900"
+                data-aos-delay="1000"
               >
                 <FaInstagram />
               </a>
 
               <a
                 className="sofContact__socialBtn"
-                href="https://t.me/nigora_1829"
+                href={TELEGRAM_URL}
                 target="_blank"
                 rel="noreferrer"
-                aria-label="SOF KARAKUL Telegram"
+                aria-label={`${BRAND_NAME} Telegram`}
                 title="Telegram"
                 data-aos="fade-right"
-                data-aos-delay="800"
+                data-aos-delay="1100"
               >
                 <FaTelegramPlane />
               </a>
@@ -172,7 +193,7 @@ export default function Contact() {
             <p
               className="sofContact__socialHint"
               data-aos="fade-right"
-              data-aos-delay="1100"
+              data-aos-delay="1200"
             >
               {t("contact_social_hint")}
             </p>
@@ -181,7 +202,11 @@ export default function Contact() {
           <div className="sofContact__right">
             <form className="sofContact__form" onSubmit={onSubmit} noValidate>
               <div className="sofContact__row">
-                <div className="sofContact__field" data-aos="fade-left" data-aos-delay="500">
+                <div
+                  className="sofContact__field"
+                  data-aos="fade-left"
+                  data-aos-delay="500"
+                >
                   <label className="sofContact__label" htmlFor="firstName">
                     {t("contact_firstname")} <span aria-hidden="true">*</span>
                   </label>
@@ -198,7 +223,11 @@ export default function Contact() {
                   />
                 </div>
 
-                <div className="sofContact__field" data-aos="fade-left" data-aos-delay="700">
+                <div
+                  className="sofContact__field"
+                  data-aos="fade-left"
+                  data-aos-delay="700"
+                >
                   <label className="sofContact__label" htmlFor="lastName">
                     {t("contact_lastname")} <span aria-hidden="true">*</span>
                   </label>
@@ -216,7 +245,11 @@ export default function Contact() {
                 </div>
               </div>
 
-              <div className="sofContact__field" data-aos="fade-left" data-aos-delay="900">
+              <div
+                className="sofContact__field"
+                data-aos="fade-left"
+                data-aos-delay="900"
+              >
                 <label className="sofContact__label" htmlFor="email">
                   {t("contact_email")} <span aria-hidden="true">*</span>
                 </label>
@@ -233,7 +266,11 @@ export default function Contact() {
                 />
               </div>
 
-              <div className="sofContact__field" data-aos="fade-left" data-aos-delay="1000">
+              <div
+                className="sofContact__field"
+                data-aos="fade-left"
+                data-aos-delay="1000"
+              >
                 <label className="sofContact__label" htmlFor="message">
                   {t("contact_message")} <span aria-hidden="true">*</span>
                 </label>
@@ -259,11 +296,22 @@ export default function Contact() {
                 </p>
               ) : null}
 
-              <button className="sofContact__btn" type="submit" data-aos="fade-left" data-aos-delay="1200" > 
+              <button
+                className="sofContact__btn"
+                type="submit"
+                data-aos="fade-left"
+                data-aos-delay="1200"
+              >
                 {t("contact_btn_send")}
               </button>
 
-              <p className="sofContact__hint" data-aos="fade-left" data-aos-delay="1400" >{t("contact_hint")}</p>
+              <p
+                className="sofContact__hint"
+                data-aos="fade-left"
+                data-aos-delay="1400"
+              >
+                {t("contact_hint")}
+              </p>
             </form>
           </div>
         </div>

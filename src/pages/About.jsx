@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import "../assets/styles/About.css";
-import grey from "../assets/images/grey.png";
+import grey from "../assets/images/3.jpg";
 
 import AOS from "aos";
 import "aos/dist/aos.css";

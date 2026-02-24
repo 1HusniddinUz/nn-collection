@@ -11,11 +11,11 @@ const translationsRu = {
   contact: "Контакты",
 
   // =====================
-  // Главная страница (SOF KARAKUL)
+  // Главная страница (NAZ NURA)
   // =====================
-  home_aria: "Главная страница SOF KARAKUL",
+  home_aria: "Главная страница NAZ NURA",
 
-  home_tag_brand: "SOF KARAKUL",
+  home_tag_brand: "NAZ NURA",
   home_tag_collection: "Коллекция",
 
   home_all_section_aria: "Основная коллекция — шубы и жилеты",
@@ -77,12 +77,12 @@ const translationsRu = {
   // =====================
   // About page
   // =====================
-  about_aria: "Страница о SOF KARAKUL",
-  about_img_alt: "SOF KARAKUL — атмосфера швейной мастерской",
+  about_aria: "Страница о NAZ NURA",
+  about_img_alt: "NAZ NURA — атмосфера швейной мастерской",
   about_eyebrow: "О нас",
   about_title: "Об мастерице",
 
-  about_name_bold: "Ёдгарова Нигора Шайдуллаевна",
+  about_name_bold: "Назарова Назира",
   about_p1:
     "— мастерица, работающая в сфере швейного дела с 1995 года. Она специализируется на пошиве головных уборов из каракуля, а также различных видов одежды.",
   about_p2:
@@ -97,7 +97,7 @@ const translationsRu = {
   // =====================
   // Marketplaces page
   // =====================
-  mp_aria: "Страница маркетплейсов SOF KARAKUL",
+  mp_aria: "Страница маркетплейсов NAZ NURA",
   mp_title: "Маркетплейсы",
   mp_hero_text:
     "Вы также можете найти продукцию на следующих маркетплейсах. Чтобы перейти напрямую на страницу товара по каждой платформе, используйте кнопку «Посмотреть товар».",
@@ -115,7 +115,7 @@ const translationsRu = {
   // =====================
   // Contact page
   // =====================
-  contact_aria: "Контактная страница SOF KARAKUL",
+  contact_aria: "Контактная страница NAZ NURA",
 
   contact_hero_title: "Мы открыты для заказов.",
   contact_hero_text:
@@ -154,15 +154,15 @@ const translationsRu = {
   // Mail templates
   // =====================
   contact_mail_subject:
-    "SOF KARAKUL — контактный запрос ({{firstName}} {{lastName}})",
+    "NAZ NURA — контактный запрос ({{firstName}} {{lastName}})",
 
   contact_mail_body:
-    "Новый запрос (SOF KARAKUL)\n\nИмя: {{firstName}}\nФамилия: {{lastName}}\nEmail: {{email}}\n\nСообщение:\n{{message}}\n",
+    "Новый запрос (NAZ NURA)\n\nИмя: {{firstName}}\nФамилия: {{lastName}}\nEmail: {{email}}\n\nСообщение:\n{{message}}\n",
 
   mp_btn_open: "Посмотреть товары",
   mp_meta_local: "3 товара",
 
-  mpd_aria: "Товары SOF KARAKUL на маркетплейсе",
+  mpd_aria: "Товары NAZ NURA на маркетплейсе",
   mpd_back: "Назад",
   mpd_title: "Товары на {{name}}",
   mpd_text:

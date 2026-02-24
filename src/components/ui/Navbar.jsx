@@ -65,7 +65,7 @@ export default function Navbar() {
             data-aos="fade-right"
             data-aos-delay="500"
           >
-            SOF KARAKUL
+            NAZ NURA
           </NavLink>
 
           <div className="sofNav__right">
@@ -117,7 +117,7 @@ export default function Navbar() {
                 </div>
               ))}
             </div>
-            <div className="sofDrawer__handle">@SOF KARAKUL</div>
+            <div className="sofDrawer__handle">@NAZ NURA</div>
           </div>
 
           {/* RIGHT MENU */}
@@ -155,16 +155,6 @@ export default function Navbar() {
 
             <div className="sofDrawer__footer">
               <div className="sofDrawer__social">
-                <a
-                  className="sofDrawer__socBtn"
-                  href="https://www.facebook.com/share/1FMfEndrBk/"
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label="Facebook"
-                >
-                  <FaFacebookF />
-                </a>
-
                 <a
                   className="sofDrawer__socBtn"
                   href="https://www.instagram.com/nigorayadgarova99"

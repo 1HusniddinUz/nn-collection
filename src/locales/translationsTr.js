@@ -11,11 +11,11 @@ const translationsTr = {
   contact: "İletişim",
 
   // =====================
-  // Ana Sayfa (SOF KARAKUL)
+  // Ana Sayfa (NAZ NURA)
   // =====================
-  home_aria: "SOF KARAKUL ana sayfa",
+  home_aria: "NAZ NURA ana sayfa",
 
-  home_tag_brand: "SOF KARAKUL",
+  home_tag_brand: "NAZ NURA",
   home_tag_collection: "Koleksiyon",
 
   home_all_section_aria: "Ana koleksiyon — kürk mantolar ve yelekler",
@@ -78,12 +78,12 @@ const translationsTr = {
   // =====================
   // About page
   // =====================
-  about_aria: "SOF KARAKUL hakkında sayfa",
-  about_img_alt: "SOF KARAKUL — terzihane atölye atmosferi",
+  about_aria: "NAZ NURA hakkında sayfa",
+  about_img_alt: "NAZ NURA — terzihane atölye atmosferi",
   about_eyebrow: "Hakkımızda",
   about_title: "Usta hakkında",
 
-  about_name_bold: "Yodgarova Nigora Shaydullayevna",
+  about_name_bold: "Nazarova Nazira",
   about_p1:
     "— 1995 yılından beri terzilik alanında faaliyet gösteren bir ustadır. Karakul derisinden başlık ve farklı türde kıyafetlerin dikiminde uzmanlaşmıştır.",
   about_p2:
@@ -98,10 +98,10 @@ const translationsTr = {
   // =====================
   // Marketplaces page
   // =====================
-  mp_aria: "SOF KARAKUL pazar yerleri sayfası",
+  mp_aria: "NAZ NURA pazar yerleri sayfası",
   mp_title: "Pazar yerleri",
   mp_hero_text:
-    "SOF KARAKUL ürünlerini aşağıdaki pazar yerlerinde de bulabilirsiniz. Her platformdaki ürün sayfasına doğrudan geçmek için “Ürünü görüntüle” butonunu kullanın.",
+    "NAZ NURA ürünlerini aşağıdaki pazar yerlerinde de bulabilirsiniz. Her platformdaki ürün sayfasına doğrudan geçmek için “Ürünü görüntüle” butonunu kullanın.",
   mp_btn_view: "Ürünü görüntüle",
   mp_meta_newtab: "Bağlantı yeni sekmede açılır",
 
@@ -117,7 +117,7 @@ const translationsTr = {
   // =====================
   // Contact page
   // =====================
-  contact_aria: "SOF KARAKUL iletişim sayfası",
+  contact_aria: "NAZ NURA iletişim sayfası",
 
   contact_hero_title: "Siparişlere açığız.",
   contact_hero_text:
@@ -154,15 +154,15 @@ const translationsTr = {
   // Mail templates
   // =====================
   contact_mail_subject:
-    "SOF KARAKUL — iletişim talebi ({{firstName}} {{lastName}})",
+    "NAZ NURA — iletişim talebi ({{firstName}} {{lastName}})",
 
   contact_mail_body:
-    "Yeni talep (SOF KARAKUL)\n\nAd: {{firstName}}\nSoyad: {{lastName}}\nEmail: {{email}}\n\nMesaj:\n{{message}}\n",
+    "Yeni talep (NAZ NURA)\n\nAd: {{firstName}}\nSoyad: {{lastName}}\nEmail: {{email}}\n\nMesaj:\n{{message}}\n",
 
   mp_btn_open: "Ürünleri görüntüle",
   mp_meta_local: "3 ürün",
 
-  mpd_aria: "SOF KARAKUL pazar yeri ürünleri",
+  mpd_aria: "NAZ NURA pazar yeri ürünleri",
   mpd_back: "Geri",
   mpd_title: "{{name}} ürünleri",
   mpd_text:

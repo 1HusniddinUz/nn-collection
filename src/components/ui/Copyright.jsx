@@ -11,7 +11,7 @@ const Copyright = () => {
           <div className="sofFooter__social" aria-label="Social links">
             <a
               className="sofFooter__socBtn"
-              href="https://t.me/nigora_1829"
+              href="https://t.me/+998900804496"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Telegram"
@@ -22,25 +22,13 @@ const Copyright = () => {
 
             <a
               className="sofFooter__socBtn"
-              href="https://www.instagram.com/nigorayadgarova99"
+              href="https://instagram.com/naz_nura1"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Instagram"
               title="Instagram"
             >
               <FaInstagram />
-            </a>
-
-            {/* xohlasangiz FB ham qo'shilib turadi (link bo'lsa) */}
-            <a
-              className="sofFooter__socBtn"
-              href="https://www.facebook.com/share/1FMfEndrBk/"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Facebook"
-              title="Facebook"
-            >
-              <FaFacebookF />
             </a>
           </div>
 

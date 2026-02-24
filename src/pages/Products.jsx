@@ -2,12 +2,12 @@ import { useMemo, useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import "../assets/styles/Products.css";
 
-import shuba from "../assets/images/qora.png";
-import norka from "../assets/images/norka.png";
-import grey from "../assets/images/grey.png";
-import brown from "../assets/images/brown.png";
-import grey1 from "../assets/images/grey1.png";
-import orange from "../assets/images/orange.png";
+import img1 from "../assets/images/1.jpg";
+import img2 from "../assets/images/2.jpg";
+import img3 from "../assets/images/3.jpg";
+import img4 from "../assets/images/4.jpg";
+import img5 from "../assets/images/5.jpg";
+import img6 from "../assets/images/6.jpg";
 
 import AOS from "aos";
 import "aos/dist/aos.css";
@@ -132,7 +132,7 @@ export default function Products() {
         slot: "slot-a",
         nameKey: "product_karakul_shuba",
         priceValue: "500$",
-        image: shuba,
+        image: img1,
         overlayStrong: "rgba(202,160,123,0.58)",
         overlaySoft: "rgba(202,160,123,0.18)",
       },
@@ -141,7 +141,7 @@ export default function Products() {
         slot: "slot-b",
         nameKey: "product_karakul_pisesi",
         priceValue: "300$",
-        image: norka,
+        image: img2,
         overlayStrong: "rgba(167,129,98,0.58)",
         overlaySoft: "rgba(167,129,98,0.18)",
       },
@@ -150,7 +150,7 @@ export default function Products() {
         slot: "slot-c",
         nameKey: "product_telpak",
         priceValue: "400$",
-        image: grey,
+        image: img3,
         overlayStrong: "rgba(181,139,107,0.58)",
         overlaySoft: "rgba(181,139,107,0.18)",
       },
@@ -159,7 +159,7 @@ export default function Products() {
         slot: "slot-d",
         nameKey: "product_nimcha_karakul",
         priceValue: "400$",
-        image: brown,
+        image: img4,
         overlayStrong: "rgba(127,106,93,0.58)",
         overlaySoft: "rgba(127,106,93,0.18)",
       },
@@ -168,7 +168,7 @@ export default function Products() {
         slot: "slot-e",
         nameKey: "product_yaktak_atlas",
         priceValue: "200 000 so‘m",
-        image: grey1,
+        image: img5,
         overlayStrong: "rgba(199,179,157,0.58)",
         overlaySoft: "rgba(199,179,157,0.18)",
       },
@@ -177,7 +177,7 @@ export default function Products() {
         slot: "slot-f",
         nameKey: "product_chopon_anor_gulli",
         priceValue: "300 000 so‘m",
-        image: orange,
+        image: img6,
         overlayStrong: "rgba(161,138,122,0.58)",
         overlaySoft: "rgba(161,138,122,0.18)",
       },
@@ -185,7 +185,7 @@ export default function Products() {
   }, []);
 
   return (
-    <main className="sofProducts" aria-label="SOF KARAKUL products">
+    <main className="sofProducts" aria-label="NAZ NURA products">
       <section className="sofProducts__wrap">
         <div className="sofProducts__container">
           <div className="sofProducts__head">

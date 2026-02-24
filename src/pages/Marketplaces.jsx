@@ -112,7 +112,7 @@ export default function Marketplaces() {
           </h1>
 
           <p className="sofMp__text" data-aos="fade-right" data-aos-delay="500">
-            <b>SOF KARAKUL</b> {t("mp_hero_text")}
+            <b>NAZ NURA</b> {t("mp_hero_text")}
           </p>
         </div>
       </section>
